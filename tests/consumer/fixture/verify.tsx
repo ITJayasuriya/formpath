@@ -19,3 +19,20 @@ await assert.rejects(import("@formpath-internal/core/src/definition.js"), {
 console.log(
   "Packed ESM, hidden payload and deterministic React server render passed",
 );
+
+for (const name of [
+  "@formpath-internal/core",
+  "@formpath-internal/react",
+  "zod",
+  "react",
+  "react-dom",
+  "typescript",
+  "vite",
+]) {
+  assert(
+    import.meta
+      .resolve(name)
+      .startsWith(new URL("../node_modules/", import.meta.url).href),
+    `${name} escaped consumer isolation`,
+  );
+}

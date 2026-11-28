@@ -83,7 +83,7 @@ try {
   });
   run(join(directory, "node_modules/.bin/tsc"), []);
   console.log(run("node", ["compiled/verify.js"]));
-  console.log(run("npm", ["ls", "--all"]));
+  run("npm", ["ls", "--all"]);
   assert(
     readFileSync(
       join(directory, "node_modules/@formpath-internal/react/dist/index.js"),

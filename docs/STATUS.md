@@ -350,3 +350,15 @@ and Vite production build. npm ls confirms peer resolution. Initial isolated
 typecheck caught missing explicit Node types in the fixture; corrected and passed.
 All 14 local Chromium/WebKit cases pass through the real workspace exports.
 Next: strict review/docs, final check, required Linux CI. No Next hydration claim.
+
+Strict review resolved missing fresh dev/test build hooks and parent dependency
+resolution leakage in the consumer check. No new dependency versions, duplicated
+policy or structural blocker; decision005 records review and limits. Added
+Changesets configuration/change intent and package compatibility/release guide.
+Final checks and Linux CI pending; no merge/deployment/publication claim yet.
+
+Final packed check passes explicit ESM resolution isolation. CommonJS require
+resolution was unsuitable for import-only exports; the assertion uses the
+consumer's import.meta.resolve. Private Changesets version intent is enabled,
+with tagging/publishing disabled. Production npm audit reports zero advisories.
+Local final check/50 tests/build pass; Linux full-browser CI remains the merge gate.

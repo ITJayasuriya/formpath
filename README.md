@@ -27,3 +27,5 @@ Read [implementation plan](docs/IMPLEMENTATION.md), [engineering standards](docs
 See [CONTRIBUTING.md](CONTRIBUTING.md). Report defects with synthetic data only.
 
 [Live demo](https://isuru-formpath.pages.dev) · [Delivery board](https://github.com/users/ITJayasuriya/projects/2) · [Setup results](docs/SETUP-RESULT.md)
+
+Package development, compatibility and publication gates: [package guide](docs/PACKAGES.md).

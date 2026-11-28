@@ -343,3 +343,10 @@ Next: isolated tarball consumer checks and required CI before integration.
 
 Workspace export implementation: check, 50 tests and package/Vite build passed.
 No visual or field behavior change; browser regressions follow.
+
+Packed consumer now passes content allowlist, ESM/declaration/literal inference,
+private-subpath denial, active-only payload, deterministic React server render
+and Vite production build. npm ls confirms peer resolution. Initial isolated
+typecheck caught missing explicit Node types in the fixture; corrected and passed.
+All 14 local Chromium/WebKit cases pass through the real workspace exports.
+Next: strict review/docs, final check, required Linux CI. No Next hydration claim.

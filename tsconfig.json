@@ -12,5 +12,6 @@
     "allowImportingTsExtensions": true,
     "esModuleInterop": true
   },
-  "include": ["src", "tests", "*.ts", "packages"]
+  "include": ["src", "tests", "*.ts", "packages"],
+  "exclude": ["tests/consumer/fixture"]
 }

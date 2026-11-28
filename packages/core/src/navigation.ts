@@ -1,5 +1,5 @@
-import type { Answer, Answers, FlowDefinition } from "./definition";
-import { activePath, validate, type ValidationError } from "./path";
+import type { Answer, Answers, FlowDefinition } from "./definition.js";
+import { activePath, validate, type ValidationError } from "./path.js";
 
 export type Location =
   { type: "step"; stepId: string; returnToReview?: true } | { type: "review" };

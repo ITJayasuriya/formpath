@@ -1,4 +1,4 @@
-export { parseDefinition, defineFlow } from "./definition";
+export { parseDefinition, defineFlow } from "./definition.js";
 export type {
   Answer,
   Answers,
@@ -7,14 +7,14 @@ export type {
   Field,
   Step,
   FlowDefinition,
-} from "./definition";
-export { activePath, matches, validate, prepareSubmission } from "./path";
-export type { ValidationError } from "./path";
-export { initialState, transition } from "./navigation";
+} from "./definition.js";
+export { activePath, matches, validate, prepareSubmission } from "./path.js";
+export type { ValidationError } from "./path.js";
+export { initialState, transition } from "./navigation.js";
 export type {
   Location,
   FlowState,
   FlowEvent,
   Focus,
   Transition,
-} from "./navigation";
+} from "./navigation.js";

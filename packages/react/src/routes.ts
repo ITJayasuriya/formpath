@@ -1,4 +1,4 @@
-import type { Location } from "../../core/src";
+import type { Location } from "@formpath-internal/core";
 
 /** Static-host-safe routes contain IDs only, never answers or receipt claims. */
 export function flowHash(flowId: string, location: Location): string {

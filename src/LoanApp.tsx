@@ -1,10 +1,15 @@
-import { ErrorSummary } from "../packages/react/src/ErrorSummary";
+import {
+  ErrorSummary,
+  useFlow,
+  useFlowHistory,
+} from "@formpath-internal/react";
 import { useState } from "react";
-import type { FlowState } from "../packages/core/src";
-import { useFlowHistory } from "../packages/react/src/useFlowHistory";
+import type { FlowState } from "@formpath-internal/core";
 import { loan } from "../packages/core/fixtures/flows";
-import { prepareSubmission, type ValidationError } from "../packages/core/src";
-import { useFlow } from "../packages/react/src/useFlow";
+import {
+  prepareSubmission,
+  type ValidationError,
+} from "@formpath-internal/core";
 
 const messages: Record<ValidationError["translationKey"], string> = {
   required: "Enter an answer before continuing.",

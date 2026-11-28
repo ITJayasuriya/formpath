@@ -2,7 +2,8 @@ import tseslint from "typescript-eslint";
 export default tseslint.config(
   {
     ignores: [
-      "dist/**",
+      "**/dist/**",
+      ".consumer-*/**",
       "node_modules/**",
       "test-results/**",
       "playwright-report/**",

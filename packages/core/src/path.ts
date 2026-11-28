@@ -5,7 +5,7 @@ import type {
   Field,
   FlowDefinition,
   Step,
-} from "./definition";
+} from "./definition.js";
 
 export function matches(
   condition: Condition | undefined,

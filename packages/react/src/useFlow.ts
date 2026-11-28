@@ -1,4 +1,4 @@
-import { focusTarget } from "./focus";
+import { focusTarget } from "./focus.js";
 import { useLayoutEffect, useReducer, useRef } from "react";
 import {
   activePath,
@@ -8,7 +8,7 @@ import {
   type FlowDefinition,
   type FlowEvent,
   type Transition,
-} from "../../core/src";
+} from "@formpath-internal/core";
 
 /** Memory-only binding. Core owns answers, navigation and validation policy. */
 export function useFlow(definition: FlowDefinition) {

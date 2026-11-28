@@ -1,28 +1,29 @@
 {
   "schema_version": 1,
-  "local_date": "2026-11-28",
+  "local_date": "2026-11-29",
   "state": "in_progress",
-  "planned_daily_goal": "Guarded browser history and deep-link recovery with retained memory answers",
-  "commit_target": 5,
+  "planned_daily_goal": "Build ESM workspace packages and clean packed consumer verification",
+  "commit_target": 3,
   "completed_unit_ids": [
-    "strict-url-boundary",
-    "history-binding",
-    "history-browser-regressions",
-    "history-server-boundary",
-    "history-integration-guide-review"
+    "workspace-exports",
+    "packed-consumer",
+    "package-review-guide"
   ],
-  "actual_commit_shas": ["d2740dd", "b62fbc9", "cb05a98", "8526660"],
-  "branch": "feat/browser-history",
+  "actual_commit_shas": ["f946860", "2d8e28e"],
+  "branch": "feat/workspace-packages",
   "open_pr": null,
-  "last_tested_sha": "f95eaa12f8b5fc5c11f3ac379f8b08717d7cfe20",
+  "last_tested_sha": "f3c72b47b1b8680715388743adb87d607bc37422",
   "actual_test_results": [
-    "Working tree: check,49 unit tests,build passed;14 Chromium/WebKit browser cases passed; Linux Firefox pending",
-    "cb05a98 + SSR regression: check,50 tests,build passed;14 local Chromium/WebKit browser cases passed before test-only addition"
+    "check,50 tests,package/Vite build passed",
+    "14 Chromium/WebKit browser regressions passed",
+    "Isolated tarballs: content allowlist, declarations/literal types, ESM import, private subpath denial, hidden payload projection, deterministic React SSR, Vite production build passed",
+    "Final isolated ESM resolution check and Vite build passed; production npm audit 0; Changesets status includes both private packages"
   ],
-  "next_action": "Run final check, commit reviewed integration guide, push PR and require green Linux quality before exact-head merge/deploy",
+  "next_action": "Commit reviewed package guide and final isolation regression; push implementation PR for required Linux quality",
   "dirty_files": ["docs/STATUS.md", "docs/RUN-STATE.json"],
   "blocker": null,
-  "updated_at": "2026-11-27T18:48:52.697749+00:00",
-  "integrated_pr": "https://github.com/ITJayasuriya/formpath/pull/14",
-  "merge_sha": "f95eaa12f8b5fc5c11f3ac379f8b08717d7cfe20"
+  "updated_at": "2026-11-28T18:51:31.348479+00:00",
+  "integrated_pr": "https://github.com/ITJayasuriya/formpath/pull/16",
+  "merge_sha": "f3c72b47b1b8680715388743adb87d607bc37422",
+  "deployment_id": "bbc5eeb2"
 }

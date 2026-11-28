@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
-import type { ValidationError } from "../../core/src";
-import { focusTarget } from "./focus";
+import type { ValidationError } from "@formpath-internal/core";
+import { focusTarget } from "./focus.js";
 
 /** Headless summary: applications supply messages and optional styles. */
 export function ErrorSummary({

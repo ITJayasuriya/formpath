@@ -1,7 +1,7 @@
 # Status
 
 Stage: internal memory-only loan UI alpha; package publication and full v1 remain incomplete.
-Delivery window: 25 November 2026–5 January 2027. Day 3 of 42.
+Delivery window: 25 November 2026–5 January 2027. Day 4 of 42.
 
 ## 25 November — delivered
 
@@ -289,3 +289,76 @@ initialState for empty definitions. No new dependencies/casts or structural
 findings remain. Integration guide documents static routing, transient review
 intent, receipt invalidation and exact reproduction/verification limits. Required
 Linux CI and checked-main deployment are next; full v1 is still incomplete.
+
+### 28 November outcome — completed and deployed
+
+Five coherent commits match the retained target: `d2740dd` URL boundary,
+`b62fbc9` history binding/receipt correction, `cb05a98` browser regressions,
+`8526660` server boundary regression, `f4f69fb` integration/review guide.
+PR https://github.com/ITJayasuriya/formpath/pull/16 merged normally with exact-head
+guard at reviewed `f4f69fb242ae5c2d76773a0a707ab8460a40fad4` as
+`f3c72b47b1b8680715388743adb87d607bc37422`. Required Linux quality passed:
+https://github.com/ITJayasuriya/formpath/actions/runs/46052272313 — check,
+50 tests, build and all 21 Chromium/Firefox/WebKit cases. No codex or
+codex-automation labels exist to apply. No fabricated approval or bypass.
+
+Main safely synchronized preserving the checkpoint. Postmerge check (after
+formatting operational JSON), 50 tests and build passed. Deployed once as
+`bbc5eeb2` to https://isuru-formpath.pages.dev; production full revision exactly
+matches the merge. All ten hosted Chromium/WebKit product cases passed, including
+history, recovery, review, receipt and reload. Hosted desktop/360px recovery
+screenshots inspected; readable notice/visible focus/no clipping. Main push CI
+46052558432 was in progress at final inspection; required PR CI is green.
+No local/hosted Firefox, manual screen-reader, Next hydration, npm publication or
+pilot claim. Node server rendering is only the boundary regression.
+
+No lost delivery day or owner action; deadline remains 5 January 2027. Same-date
+recovery should cheaply triage necessary PRs then skip without reroll/redeployment.
+Next: RHF composition and workspace exports, packed consumers, then real Next.js
+SSR/hydration integration. Drafts/migrations/conflicts, submission unknown outcomes,
+locales/RTL, secure Storybook, release and independent validation remain required.
+Final operational STATUS/RUN-STATE updates remain local for the next meaningful
+implementation commit; all product work is integrated. Writer lock released.
+
+### 28 November completed-day recovery check
+
+2026-11-28T11:46:41.024946+00:00 — PR #16 merge SHA matches local main `f3c72b4`.
+Previously pending main CI [46052558432](https://github.com/ITJayasuriya/formpath/actions/runs/46052558432)
+completed successfully on that exact SHA. Open PRs remain #15 (incompatible
+TS7/known browser-runner regression) and deferred optional Actions majors #1/#2;
+no necessary ready implementation PR. Skipped duplicate work: retained target
+five, existing five commits and deployment. No new tests, commits or deployment.
+Operational docs remain modified for the next meaningful implementation commit.
+
+## 29 November — package boundaries (in progress)
+
+Day 5; retained target three. Branch `feat/workspace-packages`. Building ESM
+core/React packages with declarations and explicit public exports. Real Vite
+loan imports package entry points; fixture definitions remain repository-owned.
+Public names returned registry 404, but npm identity is not authenticated and
+trusted publishing is unconfigured. Use private `@formpath-internal/*` names
+until publication prerequisites are verified. No package publication attempted.
+No writer overlap. PR15 still failing; optional Actions majors1/2 deferred.
+Next: isolated tarball consumer checks and required CI before integration.
+
+Workspace export implementation: check, 50 tests and package/Vite build passed.
+No visual or field behavior change; browser regressions follow.
+
+Packed consumer now passes content allowlist, ESM/declaration/literal inference,
+private-subpath denial, active-only payload, deterministic React server render
+and Vite production build. npm ls confirms peer resolution. Initial isolated
+typecheck caught missing explicit Node types in the fixture; corrected and passed.
+All 14 local Chromium/WebKit cases pass through the real workspace exports.
+Next: strict review/docs, final check, required Linux CI. No Next hydration claim.
+
+Strict review resolved missing fresh dev/test build hooks and parent dependency
+resolution leakage in the consumer check. No new dependency versions, duplicated
+policy or structural blocker; decision005 records review and limits. Added
+Changesets configuration/change intent and package compatibility/release guide.
+Final checks and Linux CI pending; no merge/deployment/publication claim yet.
+
+Final packed check passes explicit ESM resolution isolation. CommonJS require
+resolution was unsuitable for import-only exports; the assertion uses the
+consumer's import.meta.resolve. Private Changesets version intent is enabled,
+with tagging/publishing disabled. Production npm audit reports zero advisories.
+Local final check/50 tests/build pass; Linux full-browser CI remains the merge gate.

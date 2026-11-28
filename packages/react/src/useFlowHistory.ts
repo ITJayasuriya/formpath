@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { initialState, type FlowDefinition } from "../../core/src";
-import type { useFlow } from "./useFlow";
-import { flowHash, readFlowHash } from "./routes";
+import { initialState, type FlowDefinition } from "@formpath-internal/core";
+import type { useFlow } from "./useFlow.js";
+import { flowHash, readFlowHash } from "./routes.js";
 
 /** Opt-in, one flow per page. Browser effects run only after hydration. */
 export function useFlowHistory(

@@ -61,6 +61,7 @@ try {
       ...tarballs,
       "react@19.3.1",
       "react-dom@19.3.1",
+      "react-hook-form@7.92.0",
       "@types/react@19.3.0",
       "@types/react-dom@19.3.0",
       "@types/node@26.6.6",

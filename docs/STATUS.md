@@ -362,3 +362,73 @@ resolution was unsuitable for import-only exports; the assertion uses the
 consumer's import.meta.resolve. Private Changesets version intent is enabled,
 with tagging/publishing disabled. Production npm audit reports zero advisories.
 Local final check/50 tests/build pass; Linux full-browser CI remains the merge gate.
+
+Three commits: f946860, 2d8e28e, 108a63c. PR #17:
+https://github.com/ITJayasuriya/formpath/pull/17 — reviewed head
+108a63c0fc124fdab25541783c1eba8f7ca77635 awaiting required Linux quality.
+Ten existing hosted Chromium/WebKit product cases pass; no deployment yet.
+Labels codex/codex-automation remain absent. No independent approval fabricated.
+
+### 29 November outcome — integrated and deployed
+
+Daily target three/actual three: `f946860`, `2d8e28e`, `108a63c`.
+PR #17 normally squash merged at reviewed exact head108a63c as
+`fa3250feb580e95b4775e3876637656f05d3512f`. Required Linux CI:
+https://github.com/ITJayasuriya/formpath/actions/runs/46178138154 — check,
+50 unit/boundary tests, package/Vite builds, isolated packed consumer and
+21 Chromium/Firefox/WebKit browser cases all passed. Strict review fixes are
+recorded in decision005; no unresolved structural finding or new dependencies.
+
+Safely synchronized main preserving operational docs. Postmerge build/50 tests
+passed. Deployed once as1ad05761 to https://isuru-formpath.pages.dev; full
+production merge revision verified and ten hosted Chromium/WebKit cases passed.
+Main CI46178375199 in progress at final inspection; not claimed green.
+No visual behavior change, so no new screenshot/manual screen-reader claim.
+No local/hosted Firefox, Next hydration, npm publication or pilot evidence claim.
+
+Completed software unit: private ESM workspace boundaries, real loan package
+imports, clean packed verification and Changesets/release documentation. npm
+identity/trusted publishing remain unverified; no owner action blocks development.
+Next: RHF composition with one canonical answer state, then the packed Next
+volunteer SSR/hydration consumer. Styled/headless patterns, drafts/migrations/
+multi-tab recovery, idempotent submission/unknown outcomes, locale/RTL/long-label
+fixtures, secure Storybook/docs, accessibility/performance, clean contributor and
+release evidence remain mandatory. No lost whole day; 5 January deadline intact.
+
+Same-date recovery must retain target3/three commits, cheaply triage necessary
+PRs and main CI, then skip if no action. No duplicate deployment/new daily goal.
+Final operational docs stay local for the next meaningful implementation commit.
+Checkpoint finalized 2026-11-28T18:56:29.251754+00:00; own writer lock released on exit.
+
+2026-11-28T18:56:48.720269+00:00 final workflow-specific check: main CI46178375199 is now
+completed successfully at fa3250f. Later automatic runs are Dependabot Updates.
+
+2026-11-29T11:42:55.381778+00:00 — Same-date recovery skipped after cheap triage. Main fa3250f/merged PR17 match checkpoint; quality46178375199 confirmed successful via jobs API. PR18 grouped tool upgrades fail CI46178638510; optional PR19 router patch passes CI46247171382 but no router imports exist in src/packages/tests and no required product fix identified. Actions majors1/2 remain optional. No necessary ready PR, new implementation, test rerun, commit or deployment. Target3/three commits and prior deployment retained; next daily RHF composition then Next volunteer consumer. Prior dirty operational docs preserved. Verification lock released.
+
+## 30 November — RHF answer ownership (in progress)
+
+Day 6; retained daily target two. Branch `feat/rhf-answer-store`.
+RHF now owns the answer store and dirty/touched interaction metadata. The
+navigation reducer stores location, errors, focus and hidden-field notices only;
+core transitions receive event-time value snapshots. Loan controls continue to
+use the single answer event, so no effect-based two-way synchronization exists.
+Memory-only defaults, hidden retention, core validation and history remain.
+
+Initial check, 53 unit/SSR/component tests and build passed. Three new component
+regressions exercise batched edit/next, dirty state, hidden projection/reappearance
+and correction without typing-focus movement. Final unknown-field guard test and
+local browser/packed-consumer checks are in progress. Initial local server bind
+was sandbox EPERM; rerun uses authorized server access. No merge/deploy yet.
+Open PR triage: #18 remains failed grouped upgrades; #19 optional unused router
+patch and Actions majors #1/#2 remain deferred. No necessary awaiting-CI PR.
+Next: finish verification and strict review, document composition contract, push
+one PR, merge only on reviewed green head, deploy checked main. Next.js real
+consumer remains next daily implementation; remaining v1 scope above is open.
+
+RHF unit verification: check, 54 tests, build, all 14 local Chromium/WebKit
+cases and isolated packed types/ESM/SSR/Vite passed. Production audit zero.
+Desktop/360px error screenshots inspected and loaded-page offline next/back
+retention passed. No visual styling changed; interface/typography review confirms
+readable error text, visible focus and no mobile clipping. No local Firefox or
+manual screen reader claim. Four new tests include unknown-field rejection
+before answer-store mutation. Required Linux CI remains pending.

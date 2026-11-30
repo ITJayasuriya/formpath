@@ -432,3 +432,11 @@ retention passed. No visual styling changed; interface/typography review confirm
 readable error text, visible focus and no mobile clipping. No local Firefox or
 manual screen reader claim. Four new tests include unknown-field rejection
 before answer-store mutation. Required Linux CI remains pending.
+
+Composition contract and strict review are in `docs/RHF.md`. Review removed
+reducer-owned answers instead of adding synchronization effects; reducers stay
+pure, batched edits use event-time snapshots, and unknown IDs fail before RHF
+mutation. No new versions or unresolved structural findings. No weekly audit or
+independent approval claimed. Hook owns RHF; external-instance integration is not
+advertised. Full Next SSR/hydration, drafts, adapter outcomes, locale fixtures,
+Storybook, reusable patterns and release gates remain unfinished.

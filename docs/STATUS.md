@@ -609,3 +609,48 @@ needed correction before the final check. PR triage: #18 still fails; #19 unused
 router and optional Actions #1/#2 remain deferred. No necessary green pending PR.
 Prior automatic approval rejection of branch push/PR publication remains in force;
 no retry or bypass. Original 5 January deadline and remaining v1 scope remain.
+
+### 2 December implementation and verification
+
+First commit `ed28a0a2075d80112f2cd6a8dd3ffdc9225ac157` adds the core draft boundary.
+Second coherent unit adds exported `createBrowserDraftStore`, capability injection,
+exclusive Web Locks, revision compare-and-swap, explicit conflicts, quota/denial
+results and clear tombstones. Real same-origin two-tab tests verify only one writer
+wins and stale tabs cannot recreate cleared answers. Examples still memory-only.
+`docs/drafts.md` documents consent/restoration/conflict responsibilities and why
+answer exports alone must never implement unknown-outcome resubmission.
+
+Working-tree verification after final implementation: check passed; 89 unit/boundary
+tests passed; production build passed; all 16 local Chromium/WebKit tests passed
+(8.7s), including actual two-tab race/clear/quota regressions. The first sandboxed
+browser launch failed binding Vite (EPERM); authorized unsandboxed run passed.
+Initial check failures from checkpoint formatting and test import-directive placement
+were corrected; final check passed. No skips, retries on assertions or weakened CI.
+Isolated tarballs passed public draft ESM/types/SSR boundaries, submission API,
+Vite build and Next production dynamic SSR plus Chromium/WebKit hydration, branch,
+review, reload and focus journeys. Existing Vite client-directive advisory remains;
+Next's actual client boundary/hydration passes. No dependency or lockfile change.
+
+Thermo-Nuclear review kept storage out of navigation/RHF, eliminated repeated
+save decoding/validation by storing canonical exported JSON, and used a revision
+tombstone to avoid clear/recreate races. No outstanding structural finding; largest
+new module is below 150 lines. This is a focused change review, not another weekly
+whole-project audit (last performed 1 December). No UI changes, so no new visual,
+manual screen-reader, performance or local Firefox claim. Linux CI has not run.
+Live Chromium verified full `fa3250feb580e95b4775e3876637656f05d3512f`, equipment
+heading and failed-continue error-summary focus. No deployment made.
+
+Integration remains blocked by the prior automatic approval rejection of push/PR
+publication for missing trusted user authorization. No retry/bypass or remote
+publication. Owner action: explicitly authorize pushing `feat/rhf-answer-store`
+to ITJayasuriya/formpath and opening its implementation PR. Then review the exact
+head and required Linux CI, merge normally and deploy checked main once. Two
+calendar days of integration delay since 30 November; local implementation has
+continued, but neither this nor prior blocked work is marked integrated/completed.
+
+Next: consumer consent/restoring/save-status/conflict UI with RHF reset/focus and
+reload tests, followed by durable immutable submission-attempt recovery and unknown
+outcome UI. Styled/headless patterns, volunteer history, locale/RTL/long labels,
+secure compatible Storybook, release setup/evidence and external/manual validation
+remain. Full v1 is incomplete; 5 January deadline unchanged. Selected target two
+is retained on recovery; do not reroll or duplicate these implementation units.

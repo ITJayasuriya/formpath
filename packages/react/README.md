@@ -8,3 +8,9 @@ RHF instance; send controlled answer events rather than maintaining a second
 answer store. Read-only `interaction` exposes dirty/touched state. Core owns
 validation and active-payload projection. See repository `docs/RHF.md` for the
 composition contract and its current limits.
+
+Experimental `createBrowserDraftStore` is opt-in after consent/hydration. Pass browser
+storage and Web Locks explicitly; writes compare revisions, return conflicts and
+preserve deletion tombstones. No automatic restoration or persistence is enabled.
+See the repository's `docs/drafts.md` before integrating; submission-attempt durability
+and consent/save-status/conflict UI are still unfinished.

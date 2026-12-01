@@ -65,3 +65,37 @@ assert.equal(completed.state.status, "succeeded");
 if (completed.state.status === "succeeded")
   assert.equal(completed.state.receiptId, "demo-packed-1");
 console.log("Packed submission exports, types and adapter contract passed");
+
+const { exportDraft, importDraft } = await import("@formpath-internal/core");
+const { createBrowserDraftStore } = await import("@formpath-internal/react");
+const packedDraft = {
+  flowId: definition.id,
+  schemaVersion: definition.version,
+  answers,
+  activeStepId: null,
+  updatedAt: "2026-12-02T00:00:00Z",
+};
+assert.equal(
+  importDraft(definition, exportDraft(definition, packedDraft)).status,
+  "ready",
+);
+const store = createBrowserDraftStore(
+  definition,
+  "packed",
+  {
+    getItem() {
+      return null;
+    },
+    setItem() {
+      throw new Error("must remain unused without locks");
+    },
+  },
+  undefined,
+);
+assert.equal(store.read().status, "read");
+assert.deepEqual(await store.write(null, packedDraft), {
+  status: "unavailable",
+});
+console.log(
+  "Packed draft declarations, round-trip and SSR-safe capability boundary passed",
+);

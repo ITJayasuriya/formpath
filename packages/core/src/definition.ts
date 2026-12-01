@@ -34,7 +34,11 @@ function conditionSchema(depth: number): z.ZodType<Condition> {
 }
 const visibleWhen = conditionSchema(8).optional();
 const fieldBase = {
-  id,
+  // RHF refuses prototype-path keys; reject them before either package sees a flow.
+  id: id.refine(
+    (value) => value !== "constructor" && value !== "prototype",
+    "Reserved field ID",
+  ),
   label: z.string().min(1).max(500),
   required: z.boolean().default(false),
   visibleWhen,

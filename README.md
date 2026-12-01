@@ -4,7 +4,7 @@
 
 Accessible conditional-form toolkit in development. The internal alpha includes a pure typed flow engine and a memory-only React equipment-loan demo: conditional organisation details, date validation, active-answer review and exact-field corrections. Demo receipts are local; no application is sent or equipment reserved.
 
-Packages are not yet published. Persistence, browser-history routes, React Hook Form composition, Next.js integration, submission contracts and release documentation remain in progress. See [the alpha integration guide](docs/alpha-integration.md) for current boundaries.
+Packages are not yet published. History routes and RHF answer ownership are implemented locally. Pure submission contracts are tested; adapter UI integration, persistence, Next.js and release gates remain in progress. See [the alpha integration guide](docs/alpha-integration.md) for current boundaries.
 
 ## Local development
 
@@ -29,3 +29,5 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Report defects with synthetic data only.
 [Live demo](https://isuru-formpath.pages.dev) · [Delivery board](https://github.com/users/ITJayasuriya/projects/2) · [Setup results](docs/SETUP-RESULT.md)
 
 Package development, compatibility and publication gates: [package guide](docs/PACKAGES.md).
+
+Submission lifecycle and server responsibilities: [adapter contract](docs/SUBMISSIONS.md).

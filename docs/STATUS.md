@@ -503,3 +503,34 @@ Weekly audit reproduced a real integration defect: core accepts field ID
 `constructor`, but RHF intentionally refuses to store it. The explicit hook
 reproduction failed (received inherited Object instead of the entered answer).
 Next: reject reserved field IDs at the definition boundary and keep a regression.
+
+Weekly review fixed the reserved-name defect in `fieldSchema`, with three
+regressions; check, all 73 tests and production build pass. Final tarballs also
+pass the isolated public API/types/SSR/Vite checks; production audit has zero
+advisories. Adapter integration/timeout semantics and server responsibilities
+are documented in SUBMISSIONS; full audit/pace assessment in decisions/006.
+Updated misleading setup-only operations text. Third commit: `9c11cab`.
+
+One final browser run overlapped a package rebuild writing watched dist files:
+12 cases passed, two WebKit pages reset/timed out. This run is not a clean
+product-verification environment; no product-cause conclusion is established.
+A sequential browser rerun without concurrent builds is required before the
+final outcome. The earlier clean 14-case run passed before the parser fix.
+Current hosted full `fa3250f` revision and first-step Chromium journey verified;
+no deployment. No UI changes/new screenshots, manual screen-reader, local Firefox,
+Next hydration or npm publication claim. Public integration has been delayed
+one calendar day; independent local implementation continues. Full remaining
+v1 scope is retained; day 8 prioritizes Next consumer/patterns, then drafts and
+submission UI/recovery. January 5 remains the deadline, not a completion guarantee.
+
+Final isolated browser rerun passed all 14 Chromium/WebKit cases in 8.3 seconds
+on the final parser implementation. No concurrent package build ran. Recorded
+both the earlier overlap failure and clean result; no tests skipped or timeout
+thresholds changed. Strict review has no remaining structural blocker.
+The fourth meaningful unit combines the actual reserved-field fix/regressions
+with its weekly review and application adapter contract. Daily target four met
+locally; integration/daily completion remains blocked by the previous automatic
+approval rejection. Owner action: approve publishing this branch (both RHF and
+submission changes) to ITJayasuriya/formpath and opening one PR. Then require
+Linux CI on the reviewed exact head, normal protected merge and checked-main
+deployment. No push retry, workaround, PR, merge or deployment in this run.

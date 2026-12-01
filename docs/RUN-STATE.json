@@ -1,35 +1,42 @@
 {
   "schema_version": 1,
   "local_date": "2026-12-01",
-  "state": "in_progress",
+  "state": "blocked_other",
   "planned_daily_goal": "Pure idempotent submission lifecycle and deterministic reference adapter contracts",
   "commit_target": 4,
   "completed_unit_ids": [
     "submission-lifecycle",
     "reference-server-contract",
-    "packed-submission-api"
+    "packed-submission-api",
+    "reserved-field-fix-weekly-review"
   ],
   "actual_commit_shas": [
     "7aa8f3f7513dfe550efae32b0c7dd6daef9c7982",
-    "e212ecf94ca75610ed4633d5f973ed8bf5fd4f0d"
+    "e212ecf94ca75610ed4633d5f973ed8bf5fd4f0d",
+    "9c11cab01e6f8da98079c61c1a612df6d455ff03"
   ],
   "branch": "feat/rhf-answer-store",
   "open_pr": null,
   "last_tested_sha": null,
   "actual_test_results": [
-    "check,70 tests,build passed",
-    "14 local Chromium/WebKit journeys passed",
-    "Isolated packed ESM/types/submission adapter/SSR/Vite passed",
-    "Weekly audit reproduced reserved field name rejected by RHF; fix pending"
+    "check,73 unit/SSR/component/contract tests and build passed on final implementation",
+    "14 Chromium/WebKit cases passed sequentially on final implementation; prior overlapping rebuild run12pass2fail recorded",
+    "Final isolated packed public API/types/ESM/SSR/Vite passed",
+    "Production npm audit zero advisories",
+    "Live full fa3250f revision and Chromium first-step journey passed; no deployment"
   ],
-  "next_action": "Reject RHF-reserved field names in definition parser, run regression checks, finish weekly review/adapter guide",
+  "next_action": "Owner approval needed to push feat/rhf-answer-store (RHF plus submission units) and open one PR; then exact-head Linux CI/review/merge/deploy. Next independent work: real packed Next volunteer SSR/hydration consumer",
   "dirty_files": [
-    "packages/core/src/submission.ts",
-    "packages/core/src/submission.test.ts",
-    "packages/core/src/index.ts",
+    "packages/core/src/definition.ts",
+    "packages/core/src/definition.test.ts",
+    "docs/SUBMISSIONS.md",
+    "docs/decisions/006-weekly-review.md",
+    "README.md",
+    "docs/OPERATIONS.md",
+    ".changeset/submission-lifecycle.md",
     "docs/STATUS.md",
     "docs/RUN-STATE.json"
   ],
-  "blocker": "Prior automatic approval review rejected push; explicit owner authorization required before publication",
-  "updated_at": "2026-12-01T11:12:46.059425+00:00"
+  "blocker": "Previous automatic approval review rejected external publication for missing trusted user authorization. No retry/bypass/push/PR in this run.",
+  "updated_at": "2026-12-01T11:15:58.855702+00:00"
 }

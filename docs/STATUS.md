@@ -481,3 +481,14 @@ No UI/dependency change. Next: independently validating deterministic reference
 server, accepted-but-response-lost contract coverage, packed export checks, then
 whole-project weekly review and integration guide. Full remaining v1 scope and
 missing human validation above still apply; deadline remains 5 January.
+
+Reference server fixture now independently validates definition/version, full
+active payload and date rules, stores a SHA-256 payload fingerprint per attempt,
+returns the original demo receipt on replay, and rejects changed-payload key reuse.
+Accepted-but-response-lost retry, concurrent replay, key order, conflict and hostile
+input regressions pass. Fixture is synchronous, process-local and excluded from
+npm packs; it is not a production backend or real submission service. Check,
+70 tests and build pass. Current first commit: `7aa8f3f`.
+PR triage reverified: #18 fails CI and includes incompatible TS7/known-regressed
+Playwright; #19 unused-router patch and #1/#2 Actions majors green but optional.
+No necessary ready PR or active implementation PR exists remotely.

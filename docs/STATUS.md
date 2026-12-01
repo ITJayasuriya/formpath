@@ -584,3 +584,28 @@ submission UI/unknown recovery in both consumers. Volunteer history/drafts,
 locale/RTL/long-label fixtures, secure Storybook, release/clean-checkout evidence
 and manual/pilot validation remain open. No full v1/completed-day claim; retained
 one-calendar-day integration delay and 5 January deadline unchanged.
+
+Recovery outcome 2026-12-01T12:05:38.968629+00:00: fifth actual commit `045b2aa16d92944a90fa64797e0b18fcb8544b3e`.
+Its implementation passed final check and packed Next/browser verification before
+this evidence-only checkpoint. All five daily commits remain on the same branch;
+RUN-STATE records their full SHAs. No remote publication, Linux CI, merge or
+deployment. Final operational docs remain local for the next meaningful commit.
+Own writer lock released after saving memory.
+
+## 2 December — opt-in draft boundary (in progress)
+
+Day 8; retained daily target two on `feat/rhf-answer-store`. Previous local RHF,
+submission and Next consumer commits and their operational records are preserved.
+Added bounded JSON import/export and strict versioned draft restoration. Hidden
+answers survive; unknown fields/metadata and incompatible shapes are rejected
+without overwriting the original. Explicit migrations are validated again. Core
+navigation guards restored review/hidden-step requests; incomplete and invalid
+user input remains available for correction. No browser storage or automatic
+restoration is enabled in either example. Submission-attempt persistence remains
+separate unfinished work; answer exports cannot manufacture a receipt.
+
+Working-tree 86 unit/boundary tests passed. Type/lint passed; checkpoint formatting
+needed correction before the final check. PR triage: #18 still fails; #19 unused
+router and optional Actions #1/#2 remain deferred. No necessary green pending PR.
+Prior automatic approval rejection of branch push/PR publication remains in force;
+no retry or bypass. Original 5 January deadline and remaining v1 scope remain.

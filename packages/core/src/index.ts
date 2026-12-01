@@ -28,3 +28,5 @@ export type {
   SubmissionEvent,
   SubmissionTransition,
 } from "./submission.js";
+export { restoreDraft, importDraft, exportDraft } from "./drafts.js";
+export type { DraftEnvelope, DraftMigration, DraftRestore } from "./drafts.js";

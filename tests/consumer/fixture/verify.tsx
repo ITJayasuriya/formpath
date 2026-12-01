@@ -1,6 +1,11 @@
 import assert from "node:assert/strict";
 import { renderToString } from "react-dom/server";
-import { prepareSubmission } from "@formpath-internal/core";
+import {
+  prepareSubmission,
+  submissionTransition,
+  type SubmissionAdapter,
+  type SubmissionState,
+} from "@formpath-internal/core";
 import { Consumer } from "./main.js";
 import { answers, definition } from "./flow.js";
 
@@ -36,3 +41,27 @@ for (const name of [
     `${name} escaped consumer isolation`,
   );
 }
+
+// Exercise only installed public exports, emitted declarations and immutable requests.
+const idle: SubmissionState = { status: "idle", sequence: 0 };
+const adapter: SubmissionAdapter = async (attempt) => ({
+  type: "success",
+  receiptId: `demo-${attempt.id}`,
+});
+const started = submissionTransition(definition, idle, {
+  type: "submit",
+  answers,
+  attemptId: "packed-1",
+});
+assert(started.request);
+assert.deepEqual(started.request.attempt.payload, { role: "welcome" });
+assert(Object.isFrozen(started.request.attempt.payload));
+const completed = submissionTransition(definition, started.state, {
+  type: "resolve",
+  request: started.request,
+  result: await adapter(started.request.attempt),
+});
+assert.equal(completed.state.status, "succeeded");
+if (completed.state.status === "succeeded")
+  assert.equal(completed.state.receiptId, "demo-packed-1");
+console.log("Packed submission exports, types and adapter contract passed");

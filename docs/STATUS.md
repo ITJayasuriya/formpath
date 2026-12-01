@@ -492,3 +492,14 @@ npm packs; it is not a production backend or real submission service. Check,
 PR triage reverified: #18 fails CI and includes incompatible TS7/known-regressed
 Playwright; #19 unused-router patch and #1/#2 Actions majors green but optional.
 No necessary ready PR or active implementation PR exists remotely.
+
+Packed public submission exports/declarations/adapter exercise passed in an
+isolated tarball consumer, alongside ESM/SSR/Vite and package-content checks.
+Added Changeset intent; packages remain private/unpublished. All 14 existing
+Chromium/WebKit cases pass (authorized rerun after sandbox bind EPERM); these
+verify the existing UI, which does not yet consume the submission lifecycle.
+No Linux CI/deployment/new UI screenshot claim. Second commit: `e212ecf`.
+Weekly audit reproduced a real integration defect: core accepts field ID
+`constructor`, but RHF intentionally refuses to store it. The explicit hook
+reproduction failed (received inherited Object instead of the entered answer).
+Next: reject reserved field IDs at the definition boundary and keep a regression.

@@ -1,7 +1,7 @@
 # Status
 
 Stage: internal memory-only loan UI alpha; package publication and full v1 remain incomplete.
-Delivery window: 25 November 2026–5 January 2027. Day 6 of 42.
+Delivery window: 25 November 2026–5 January 2027. Day 7 of 42.
 
 ## 25 November — delivered
 
@@ -534,3 +534,53 @@ approval rejection. Owner action: approve publishing this branch (both RHF and
 submission changes) to ITJayasuriya/formpath and opening one PR. Then require
 Linux CI on the reviewed exact head, normal protected merge and checked-main
 deployment. No push retry, workaround, PR, merge or deployment in this run.
+
+Final outcome 2026-12-01T11:16:28.791155+00:00 — four actual commits: `7aa8f3f`, `e212ecf`,
+`9c11cab`, `5c45d53`. Final head `5c45d535f7d32a7b155764b6ca02065ca6a6da77`
+passes check/build;73 tests,14 sequential Chromium/WebKit cases and isolated
+packed checks passed on its identical implementation. No Linux CI is available
+for these unpushed commits. Final operational STATUS/RUN-STATE updates remain
+local for the next coherent implementation commit. Own writer lock released.
+
+### 1 December recovery — packed Next volunteer consumer
+
+Retained daily target four and the original four commits. Added one substantive
+fifth unit on the existing branch: a real Next 16.4.6 volunteer consumer with
+role/repair-skills/session/review correction, server-rendered surrounding content
+and client-only interactive boundary. No submission success is implied. Source
+and local reproduction are in examples/volunteer; dynamic hosting is local/CI.
+No dependency or lockfile change and no publication retry.
+
+Recovery working-tree checks: npm run check, all 73 unit/boundary tests and
+production Vite build passed. Final isolated npm-pack test passed public ESM,
+declarations, adapter contract, Vite build, production Next build/dynamic server,
+raw SSR HTML and Chromium/WebKit hydration with no console/page errors. New
+browser assertions cover summary/radio/heading focus, role correction/hidden
+payload exclusion, offline session correction, reload, axe and 200% mobile text.
+Desktop-review/360px-error screenshots inspected: readable labels, no clipping,
+visible focus. Resolved an actual 200% long-heading overflow via word wrapping.
+No local Firefox/manual screen-reader or Linux CI claim.
+
+Harness failures fixed before the final passing consumer run: NodeNext fixture
+configuration leaking into Next, and axe requiring an explicit browser context.
+An existing loan-suite run overlapped builds: 13 passed, one Chromium date-order
+summary-link timeout. Isolated rerun passed all 14 cases in 7.6 seconds; no test
+skip or timeout change. No claim that overlap proves the failure's root cause.
+Final check passed after the consumer/overflow changes. Strict review resolved
+ad-hoc label branching with one lookup shared by controls and human-readable
+review values; see decisions/007-next-volunteer.md. No structural blocker found.
+
+PR triage: #18 still failing/incompatible; #19 router patch and #1/#2 Actions
+majors remain optional and green. No necessary ready or implementation PR.
+Live HTTP 200 and bundled full fa3250feb580e95b4775e3876637656f05d3512f verified;
+no deployment. Existing live demo stays https://isuru-formpath.pages.dev.
+
+Integration remains blocked by the earlier automatic approval review: explicit
+owner authorization to push this branch and open a PR is required. No retry,
+alternate route or bypass used. After authorization: exact-head Linux CI/review,
+normal protected merge, checked-main deployment and hosted verification. Next
+independent work: reusable styled/headless patterns and opt-in drafts, then
+submission UI/unknown recovery in both consumers. Volunteer history/drafts,
+locale/RTL/long-label fixtures, secure Storybook, release/clean-checkout evidence
+and manual/pilot validation remain open. No full v1/completed-day claim; retained
+one-calendar-day integration delay and 5 January deadline unchanged.

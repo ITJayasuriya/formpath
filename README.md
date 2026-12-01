@@ -4,7 +4,7 @@
 
 Accessible conditional-form toolkit in development. The internal alpha includes a pure typed flow engine and a memory-only React equipment-loan demo: conditional organisation details, date validation, active-answer review and exact-field corrections. Demo receipts are local; no application is sent or equipment reserved.
 
-Packages are not yet published. History routes and RHF answer ownership are implemented locally. Pure submission contracts are tested; adapter UI integration, persistence, Next.js and release gates remain in progress. See [the alpha integration guide](docs/alpha-integration.md) for current boundaries.
+Packages are not yet published. History routes and RHF answer ownership are implemented locally. Pure submission contracts are tested; a packed Next.js volunteer SSR/hydration consumer is implemented locally. Adapter UI integration, persistence and release gates remain in progress. See [the alpha integration guide](docs/alpha-integration.md) for current boundaries.
 
 ## Local development
 
@@ -31,3 +31,5 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Report defects with synthetic data only.
 Package development, compatibility and publication gates: [package guide](docs/PACKAGES.md).
 
 Submission lifecycle and server responsibilities: [adapter contract](docs/SUBMISSIONS.md).
+
+The [Next.js volunteer consumer](examples/volunteer/README.md) runs locally and in CI; it is not hosted on the static demo.

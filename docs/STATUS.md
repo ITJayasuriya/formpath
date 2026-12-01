@@ -1,7 +1,7 @@
 # Status
 
 Stage: internal memory-only loan UI alpha; package publication and full v1 remain incomplete.
-Delivery window: 25 November 2026–5 January 2027. Day 4 of 42.
+Delivery window: 25 November 2026–5 January 2027. Day 6 of 42.
 
 ## 25 November — delivered
 
@@ -440,3 +440,44 @@ mutation. No new versions or unresolved structural findings. No weekly audit or
 independent approval claimed. Hook owns RHF; external-instance integration is not
 advertised. Full Next SSR/hydration, drafts, adapter outcomes, locale fixtures,
 Storybook, reusable patterns and release gates remain unfinished.
+
+### 30 November outcome — local implementation, publication blocked
+
+Target two / actual two coherent commits: `5598953` RHF ownership and four
+component regressions; `9b998c4` composition contract and strict review. Final
+check/build passed; all 54 tests, 14 local Chromium/WebKit cases, packed consumer
+and production audit passed on the identical implementation. No unresolved
+structural finding. Final operational docs remain local for recovery.
+
+Automatic approval review rejected the push twice: it requires trusted user
+authorization to publish the new source/docs. A read-only check confirmed the
+existing origin is PUBLIC ITJayasuriya/formpath with owner ADMIN permission;
+publication remained rejected. No workaround, push, PR, CI, merge or deployment
+was performed. Owner action: explicitly approve pushing this branch to that
+repository and creating its PR. Then require green Linux CI on the exact
+reviewed head before merge/deployment. Retain the two commits and target on
+recovery; this is not a completed delivery day.
+
+The existing live site still serves full `fa3250f` revision; its Chromium
+equipment-to-borrower journey passed. No hosted Firefox/Next hydration/manual
+screen reader/npm publication claim. Next.js consumer is next after integration.
+No whole delivery day lost yet; today's integration is delayed by approval,
+not quota. Full v1 remains incomplete; original 5 January deadline unchanged.
+
+## 1 December — submission contracts (local implementation)
+
+Day 7; daily target four, selected once. Preserving `feat/rhf-answer-store` and
+its two prior commits; publication remains blocked by the previous automatic
+approval rejection. No push retry or alternate publication route used. Independent
+core work continues while RHF integration waits; the real Next consumer remains
+mandatory and is next after integration. No completed-day claim.
+
+Added a pure submission transition API: whole-active-payload validation,
+immutable request snapshot, concurrent-submit guard, definitive validation versus
+retryable rejection, conservative unknown outcomes, stable attempt IDs on retry,
+and transport sequence guards against late responses. Twelve new cases pass;
+`npm run check` and all 66 unit/SSR/component tests pass on this working tree.
+No UI/dependency change. Next: independently validating deterministic reference
+server, accepted-but-response-lost contract coverage, packed export checks, then
+whole-project weekly review and integration guide. Full remaining v1 scope and
+missing human validation above still apply; deadline remains 5 January.

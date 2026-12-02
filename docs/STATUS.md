@@ -1,7 +1,7 @@
 # Status
 
 Stage: internal memory-only loan UI alpha; package publication and full v1 remain incomplete.
-Delivery window: 25 November 2026–5 January 2027. Day 7 of 42.
+Delivery window: 25 November 2026–5 January 2027. Day 8 of 42.
 
 ## 25 November — delivered
 
@@ -654,3 +654,69 @@ outcome UI. Styled/headless patterns, volunteer history, locale/RTL/long labels,
 secure compatible Storybook, release setup/evidence and external/manual validation
 remain. Full v1 is incomplete; 5 January deadline unchanged. Selected target two
 is retained on recovery; do not reroll or duplicate these implementation units.
+
+Final run record 2026-12-01T18:47:14.264627+00:00: second commit `89e59e83d83a154400f7c1a2d9044a2de86568a1`; target two, actual two.
+Both implementation units checked before commit; head differs only by committed
+evidence/docs. Final operational STATUS/RUN-STATE updates remain local. Own writer
+lock released; integration blocked as described above.
+
+### 2 December recovery — explicit React restoration
+
+Retained target two and prior commits `ed28a0a`/`89e59e8`; continued the next
+unfinished integration prerequisite on `feat/rhf-answer-store`. Added
+`useFlow().restore(envelope, migrate?)`: core validates before RHF replaces values
+and clears dirty/touched state. Failed/migration-required imports preserve the
+current form. Guarded navigation clears stale errors and edit intent, focuses the
+heading and synchronizes normal hash history. No browser reads or automatic saving.
+
+Six new hook regressions cover replacement/removal, failed imports/migrations,
+batched restore/edit/navigation, hidden projection, StrictMode focus/history and
+caller mutation. An explicit-action browser fixture saves a synthetic draft,
+reloads to empty memory, restores it and recovers after an invalid edit. It is a
+test-only page, excluded from the production Vite build; examples remain memory-only.
+Packed consumer type-checks the public restoration method. `docs/drafts.md` explains
+calling it only after consent and keeping unknown submission attempts separate.
+
+Strict review reused core validation/open and RHF reset; no second answer store,
+restoration reducer mode, new dependency or wrapper. Fixed result aliasing by
+queuing RHF's independent values and a copied location; returned mutable result
+cannot change pending navigation. Hook remains 133 lines. No unresolved structural
+finding; weekly whole-project audit remains the 1 December audit.
+
+Initial test issues corrected: open-review intentionally recovers without errors
+(the regression now attempts next to exercise error cleanup); a literal fixture
+needed the public envelope type for caller-mutation coverage; duplicate implicit
+status role in test markup removed. Sandbox browser bind EPERM required authorized
+unsandboxed execution. No assertion skip, timeout increase or CI policy change.
+
+PR triage through the connected GitHub tool (sandbox CLI networking unavailable):
+#18 still fails CI46178638510 and includes incompatible TS7 plus the known browser
+regression. #19 optional unused-router patch, #1/#2 optional Actions majors remain
+green/deferred. No implementation/necessary ready PR exists. Issues #4–#9 remain
+open. Live Chromium verified full `fa3250feb580e95b4775e3876637656f05d3512f` and
+error-summary focus; no deploy. Existing live URL: https://isuru-formpath.pages.dev.
+
+Prior automatic approval review rejected external branch publication for missing
+trusted owner authorization. No push retry, alternate publication or bypass in this
+run. Owner must explicitly authorize branch push and implementation PR; then exact-
+head required Linux CI/review, protected merge and checked-main deploy. Retained
+two-calendar-day integration delay, unchanged 5 January deadline; local progress
+is not integrated/completed-day or full-v1 evidence.
+
+Next: real consent/restoring/save-status/conflict controls in both consumers using
+this restoration boundary, then durable immutable submission-attempt recovery and
+unknown outcome UI. Styled/headless patterns, volunteer history, locale/RTL/long
+labels, secure compatible Storybook, publishing setup, release evidence and external/
+manual validation remain mandatory. No product UI design change, new screenshot,
+manual screen-reader, performance or local Firefox claim from this recovery.
+
+Final recovery verification on the restoration working tree based on `89e59e8`:
+`npm run check`, 95 unit/boundary tests and production build passed. Final local
+Chromium/WebKit suite: 18 passed in 8.9s after result-alias fix. Isolated tarballs
+passed ESM/types/SSR, submission/draft boundaries, Vite build, Next production
+dynamic SSR plus Chromium/WebKit hydration/focus/branch/review/reload. Existing
+Vite client-directive advisory remains; actual Next client boundary passes.
+A final test mutation targeted the writable draft rather than the read-only state
+answer type; final type/lint/format checks pass. No required Linux CI has run for
+this branch; no merge/deploy/npm publication. The recovery adds one substantive
+unit beyond the already met target, not a second daily task.

@@ -6,20 +6,35 @@
   "commit_target": 2,
   "completed_unit_ids": [
     "validated-draft-boundary",
-    "locked-browser-draft-store"
+    "locked-browser-draft-store",
+    "react-explicit-draft-restoration"
   ],
-  "actual_commit_shas": ["ed28a0a"],
+  "actual_commit_shas": [
+    "ed28a0a2075d80112f2cd6a8dd3ffdc9225ac157",
+    "89e59e83d83a154400f7c1a2d9044a2de86568a1"
+  ],
   "branch": "feat/rhf-answer-store",
   "open_pr": null,
-  "last_tested_sha": "ed28a0a",
+  "last_tested_sha": "89e59e83d83a154400f7c1a2d9044a2de86568a1",
   "actual_test_results": [
-    "check passed;89 unit/boundary tests passed;production build passed",
-    "16 local Chromium/WebKit tests passed including real cross-tab race/clear/quota;8.7s",
-    "Isolated packed core/react draft API/types/SSR and Vite/Next production SSR+Chromium/WebKit hydration passed",
-    "Live Chromium full fa3250f revision, initial heading and error-summary focus verified;no deploy;Linux CI unrun"
+    "check passed;95 unit/boundary tests passed;production build passed",
+    "18 final local Chromium/WebKit tests passed;8.9s;includes explicit draft reload/RHF/focus/history and cross-tab races",
+    "Isolated packed core/react public restoration types/SSR/submission/drafts and Vite/Next production SSR+Chromium/WebKit hydration passed",
+    "Live Chromium full fa3250f revision and error-summary focus verified;no deploy;Linux CI unrun"
   ],
-  "next_action": "Owner authorizes branch push/PR, then exact-head required Linux CI/review/normal merge/deploy. Independent next: consent/restoring/save-status/conflict UI and draft reload journeys, then durable submission attempt recovery.",
-  "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
+  "next_action": "Commit tested explicit React draft restoration on current branch. Owner explicitly authorizes branch push/PR, then exact-head required Linux CI/review/normal merge/deploy. Independent next: consumer consent/restoring/save-status/conflict UI; durable unknown submission recovery.",
+  "dirty_files": [
+    "docs/RUN-STATE.json",
+    "docs/STATUS.md",
+    "docs/drafts.md",
+    "packages/react/README.md",
+    "packages/react/src/useFlow.ts",
+    "packages/react/src/restore.test.tsx",
+    "tests/consumer/fixture/main.tsx",
+    "tests/draft-restore.spec.ts",
+    "tests/fixtures/draft-restore.html",
+    "tests/fixtures/draft-restore.tsx"
+  ],
   "blocker": "Previous automatic approval review rejected external publication for missing trusted user authorization. No retry/bypass/push/PR in this run.",
-  "updated_at": "2026-12-01T18:46:46.626788+00:00"
+  "updated_at": "2026-12-02T16:18:06.289739+00:00"
 }

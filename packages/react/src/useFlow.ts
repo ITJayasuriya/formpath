@@ -10,6 +10,8 @@ import {
 import {
   activePath,
   initialState,
+  restoreDraft,
+  type DraftMigration,
   transition,
   validate,
   type FlowDefinition,
@@ -65,7 +67,22 @@ export function useFlow(definition: FlowDefinition) {
       hiddenFieldIds: [],
     },
   );
-  const { getValues, setValue } = form;
+  const { getValues, setValue, reset } = form;
+  const restore = useCallback(
+    (input: unknown, migrate?: DraftMigration) => {
+      const restored = restoreDraft(definition, input, migrate);
+      if (restored.status === "ready") {
+        // Reset replaces RHF values and interaction together; core guards the destination.
+        reset(restored.state.answers);
+        send({
+          event: { type: "open", target: { ...restored.state.location } },
+          answers: getValues(),
+        });
+      }
+      return restored;
+    },
+    [definition, getValues, reset],
+  );
   const dispatch = useCallback(
     (event: FlowEvent) => {
       const before = { ...getValues() };
@@ -109,6 +126,7 @@ export function useFlow(definition: FlowDefinition) {
     ...result,
     interaction,
     dispatch,
+    restore,
     root,
     path: activePath(definition, result.state.answers),
   };

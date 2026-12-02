@@ -26,6 +26,29 @@ match; thrown errors or malformed output are rejected. Do not silently reset
 unreadable drafts. Keep the original stored/exported data until the user chooses
 how to proceed. A migration result is not automatically saved.
 
+## Applying a draft to React
+
+After the user chooses a saved/imported copy, call `flow.restore(envelope, migrate?)`
+on the object returned by `useFlow`. Pass the envelope (or decoded unknown input),
+not a `DraftRestore` result or raw JSON string. The hook validates through core
+before changing anything and returns the same `DraftRestore` union. For a browser
+store result, pass `read.draft.draft` only when `read.status === "read"` and
+`read.draft?.status === "ready"`; migration already happened during the store read.
+
+A ready result replaces all RHF values, including removing old keys, resets dirty/
+touched state, clears stale validation and review-edit intent, and opens the guarded
+destination with heading focus. Invalid or migration-required imports leave the
+current form intact. Hidden answers remain available and are still excluded from
+active payloads. Returned data cannot mutate the queued navigation or RHF values.
+The history hook records the resulting location through its normal navigation path.
+
+Call restoration from an explicit user action, or a consent-controlled effect after
+hydration before enabling edits. Never continuously restore on rerenders or storage
+events: doing so can replace focused input and unsaved work. Keep any app-owned demo
+receipt/submission state out of the answer hook; resolve unknown submission attempts
+before replacing their answers. This method performs no storage reads/writes and
+cannot record consent, save migrations, select a conflicting copy or invent success.
+
 ## Same-device browser adapter
 
 After explicit consent and after hydration, access `window.localStorage` inside

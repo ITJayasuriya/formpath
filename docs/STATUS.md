@@ -750,3 +750,36 @@ an accepted response, restores unknown, retries while offline (remains unknown),
 then retries online with the identical key/payload and receives the original
 receipt with one acceptance. This is contract coverage, not a new consumer UI.
 Sandbox Vite EPERM was resolved with authorized local-port execution.
+
+Browser commit: `8f09962`; all 20 local Chromium/WebKit tests passed in 13.5s.
+TypeScript caught misplaced expect-error comments after formatting; corrected
+before committing, final check passed. Packed core/react declarations, ESM/SSR,
+immutable recovery/retry, Vite production build, Next production dynamic SSR and
+Chromium/WebKit hydration/focus/branch/reload passed from isolated tarballs.
+Vite's existing browser-only `use client` warning remains expected; the Next RSC
+consumer passed. No dependency/lockfile changes. Linux CI, local Firefox and
+manual screen readers remain unrun for this unpublished branch.
+
+Strict self-review: recovery is one 76-line module, delegates immutable creation
+and domain rules to the existing submission reducer, rejects hidden-key changes,
+restores no success claims and keeps attempted-payload migration unsupported.
+No wrapper layer, duplicate lifecycle or new generic persistence store. No open
+structural finding in today's change; no whole-project weekly audit claimed.
+Documented write-ahead consent/locking/storage-failure/clear/rollback obligations;
+these application behaviors are not claimed complete by a codec test.
+
+Next concrete work: consent/restoring/save-status/conflict UI in real consumers,
+then application-owned submission orchestration using the write-ahead protocol.
+Styled/headless patterns, locale/RTL/long-label fixtures, secure Storybook/docs,
+release setup, manual accessibility/performance evidence and external pilot
+validation remain. Full v1 is incomplete; January 5 deadline unchanged. Integration
+has been delayed three calendar days since November 30 by the earlier publication
+approval rejection; local implementation continued. Resume the same branch and
+review/test exact-head required Linux CI before normal merge and checked-main
+deployment once publication is authorized. No new schedule or retry loop created.
+
+Final working-tree check and production build passed. Live Chromium verified
+`fa3250feb580e95b4775e3876637656f05d3512f` and error-summary focus; no deployment.
+The first live probe used a nonexistent ID and timed out; corrected to the actual
+summary class and verified focus, without changing the app. No new screenshots
+or UI/a11y claims from this nonvisual change.

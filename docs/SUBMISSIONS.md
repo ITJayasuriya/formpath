@@ -51,11 +51,57 @@ not an unbounded historical key registry. Never reset an unknown attempt to
 idle just to enable another button. Navigation/answers can remain editable, but
 those edits must not silently replace the request snapshot.
 
-This API is memory-only. Serializing and restoring in-flight attempts requires
-the draft validation/migration boundary, which is not implemented yet. A page
-reload cannot safely recover idempotency without durable application state.
-Do not advertise reload-safe submission until that integration passes. Do not
-persist payment/authentication secrets in draft envelopes.
+## Opt-in durable attempt recovery
+
+The pure `exportSubmissionAttempt(flow, attempt)` and
+`importSubmissionAttempt(flow, json)` functions serialize an attempt separately
+from answer drafts. No browser storage is accessed automatically. Import returns
+`{ status: "ready", state }` or `{ status: "invalid" }`. A ready state is always
+`unknown`, sequence zero, with a fresh immutable attempt snapshot. Import does not
+send a request. Dispatch `retry` explicitly to obtain a new request; never reuse
+a pre-reload request object. This also prevents old callbacks from settling a
+new transport call.
+
+The JSON boundary is limited to one million UTF-16 code units, bounded strings
+and arrays, strict metadata, current flow/version, and a fully valid active-only
+payload. Extra hidden/unknown answers are rejected rather than removed. There is
+no attempt migration: changing an already-sent payload while retaining its key
+would break the server contract. Keep the matching definition available for
+recovery, or ask the server to resolve the old attempt through an application-
+owned authenticated recovery path. Invalid stored data never implies idle,
+success, or safe permission to submit a new attempt.
+
+Use this write-ahead protocol when the user has consented to same-device saving:
+
+1. Restore any existing pending attempt after hydration, before enabling a new
+   submission. Keep a visible restoring/unavailable state while this is unresolved.
+2. Serialize dispatches and acquire the application's cross-tab submission lock.
+   Re-read pending metadata under that lock before creating a fresh attempt.
+3. Validate and synchronously commit the new submitting state. Export and durably
+   save its immutable attempt **before** invoking the adapter. If storage fails,
+   do not send; preserve the key and show a retry-saving action. The application
+   must distinguish unsent from sent/unknown; the core intentionally cannot know.
+4. Send the exact returned request once. On timeout or response loss, preserve
+   the saved attempt. After reload, import as unknown and offer explicit retry of
+   that original snapshot, even when current draft answers have changed.
+5. Persist confirmed outcomes separately when needed. Atomically clear/replace
+   only the matching attempt after definitive resolution; an old tab must not
+   delete a newer pending attempt. Clearing an answer draft does not cancel work
+   already accepted by a server. Warn before discarding unresolved recovery data.
+
+These codecs do not implement storage transactions, cross-tab orchestration,
+server authentication, integrity signatures or success receipts. Same-origin
+storage is untrusted and may be cleared/evicted. Do not persist credentials or
+sensitive answers. The server remains authoritative; a local success record must
+never bypass server resolution. The existing answer-draft store cannot hold
+submission metadata and must not silently overwrite it.
+
+`submission-recovery.test.ts` and `tests/submission-recovery.spec.ts` prove
+accepted-response-loss, durable save/reload, offline unknown state and identical
+online replay with one reference-server acceptance. The browser route is a
+synthetic intercepted endpoint, not an actual application service. The public
+loan/volunteer consumers still need consent, restoring/save/conflict states and
+submission controls; they do not yet expose this workflow to users.
 
 ## Server responsibilities and executable reference
 

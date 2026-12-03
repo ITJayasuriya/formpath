@@ -99,3 +99,24 @@ assert.deepEqual(await store.write(null, packedDraft), {
 console.log(
   "Packed draft declarations, round-trip and SSR-safe capability boundary passed",
 );
+
+const { exportSubmissionAttempt, importSubmissionAttempt } =
+  await import("@formpath-internal/core");
+const recovered: import("@formpath-internal/core").SubmissionRecovery =
+  importSubmissionAttempt(
+    definition,
+    exportSubmissionAttempt(definition, started.request.attempt),
+  );
+assert.equal(recovered.status, "ready");
+if (recovered.status !== "ready") throw new Error("Missing packed recovery");
+assert.equal(recovered.state.status, "unknown");
+assert.equal(recovered.state.attempt.id, "packed-1");
+const retry = submissionTransition(definition, recovered.state, {
+  type: "retry",
+});
+assert(retry.request);
+assert.deepEqual(retry.request.attempt, started.request.attempt);
+assert(Object.isFrozen(retry.request.attempt.payload));
+console.log(
+  "Packed submission recovery declarations and immutable retry passed",
+);

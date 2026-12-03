@@ -743,3 +743,10 @@ remains; no push retry, PR, merge or deployment. Open PRs: #18 CI failed; #19 an
 #1 green but optional/unused tooling and deferred. #2 metadata transport failed;
 no claim of new verification. Issues #4–9 remain open. Next: reload/retry browser
 fixture, public tarball acceptance and contributor persistence protocol.
+
+Core boundary commit: `0cdeb38`. Browser regression now uses real localStorage,
+reload and an independently validating test-process reference server. It aborts
+an accepted response, restores unknown, retries while offline (remains unknown),
+then retries online with the identical key/payload and receives the original
+receipt with one acceptance. This is contract coverage, not a new consumer UI.
+Sandbox Vite EPERM was resolved with authorized local-port execution.

@@ -4,16 +4,19 @@
   "state": "in_progress",
   "planned_daily_goal": "Durable validated unknown-outcome submission attempt recovery",
   "commit_target": 3,
-  "completed_unit_ids": ["submission-recovery-codec"],
-  "actual_commit_shas": [],
+  "completed_unit_ids": [
+    "submission-recovery-codec",
+    "browser-reload-offline-retry"
+  ],
+  "actual_commit_shas": ["0cdeb38d7f0c6323ed53bdb56b1e6b0d44744f63"],
   "branch": "feat/rhf-answer-store",
   "open_pr": null,
   "last_tested_sha": "075ce632cacd94da66ae8cd8b3038c2efaa5a814",
   "actual_test_results": [
     "check passed;100 unit tests passed;production build passed on recovery implementation"
   ],
-  "next_action": "Commit validated core recovery boundary, then add actual browser reload/retry regression",
+  "next_action": "Commit actual browser recovery regression after check; verify installed tarball APIs and document write-ahead protocol",
   "dirty_files": ["docs/STATUS.md", "docs/RUN-STATE.json"],
   "blocker": "Previous automatic approval review rejected external publication for missing trusted user authorization. No retry/bypass/push/PR in this run.",
-  "updated_at": "2026-12-03T04:49:55.652443+00:00"
+  "updated_at": "2026-12-03T04:51:13.468653+00:00"
 }

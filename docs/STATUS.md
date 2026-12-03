@@ -783,3 +783,50 @@ Final working-tree check and production build passed. Live Chromium verified
 The first live probe used a nonexistent ID and timed out; corrected to the actual
 summary class and verified focus, without changing the app. No new screenshots
 or UI/a11y claims from this nonvisual change.
+
+Final third commit: `ad97956`; target three/actual three. Exact-head check passed.
+RUN-STATE remains blocked_other for external integration, not completed_day.
+Final operational docs remain modified for the next meaningful implementation.
+
+## 3 December recovery — loan draft controls
+
+Retained today's target three and prior three commits on `feat/rhf-answer-store`.
+One additional substantive recovery unit: loan consumer opt-in manual draft
+snapshots, explicit restore after reload, clear without resetting current answers,
+stale-tab conflict refusal and deliberate revision refresh. No storage access
+until consent, no autosave, no restored receipt, and unreadable/migration-required
+copies cannot be overwritten. Volunteer draft UI remains unfinished.
+
+Verification of this working implementation: check, 100 unit tests, production
+build and 26 local Chromium/WebKit browser tests passed (12.7s). New journeys
+cover consent/no automatic save, reload/restore/focus, cross-tab clear conflict,
+blocked storage and preservation of malformed storage. Named navigation/draft
+status regions fix the existing tests' single-status assumption. Initial suite
+had six ambiguous-status selector failures; subsequent run had one WebKit
+timeout while another dev server rebuilt packages. Final rerun passed all 26;
+no tests skipped or timeout changes. Build completed during the final run too;
+that passing result is not claimed to prove isolation from builds.
+
+Desktop/360px/200% text screenshots inspected: no horizontal overflow, readable
+wrapped controls, established cream/ink/teal layout. Keyboard consent and
+loaded-page offline clear passed. Live Chromium revision remains full `fa3250f`
+(`fa3250feb580e95b4775e3876637656f05d3512f`); error-summary focus verified.
+No deployment, Linux CI, local Firefox, packed-consumer rerun or manual
+screen-reader claim for this consumer-only change.
+
+Ponytail/Thermo-Nuclear review: one consumer component owns consent/manual-save
+policy; existing locked adapter and core restore own all validation/concurrency.
+No package API, dependencies, duplicated flow policy or structural finding.
+Interface-design/typography review preserves form hierarchy and wrapping.
+PR triage through GitHub connector: #18 remains red/incompatible; #19 unused
+router and #1/#2 optional Actions updates green, deferred as unnecessary now.
+Issues #4–#9 remain open. CLI network was unavailable; connector reads succeeded.
+
+Prior automatic approval review rejected push/PR publication for missing trusted
+user authorization. No publication retry/bypass here; owner authorization of
+branch push and PR creation remains needed, followed by exact-head Linux CI,
+review, normal merge and checked-main deployment. Three-calendar-day integration
+delay persists, local progress continues, January 5 deadline unchanged.
+Next: volunteer opt-in draft controls and durable submission orchestration;
+patterns/locales/RTL/Storybook/release and external validation remain open.
+Full v1 and daily integration are not complete.

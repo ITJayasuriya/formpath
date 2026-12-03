@@ -88,3 +88,20 @@ answer edits and failed validation do not. A branch that becomes visible again
 retains its in-memory answers. Reload clears them and rechecks the requested URL.
 Receipt URLs are rejected: a local demo receipt exists only after explicit user
 action, and browser traversal clears it. Browser history never proves submission.
+
+## Local loan draft controls
+
+Choose **Enable same-device drafts** to read browser storage for this visit. No
+storage is read during render and enabling does not save any answers. Choose
+**Save current answers** for a manual snapshot; subsequent edits are not
+automatically saved. After reloading, enable drafts again, then explicitly
+replace the current answers with the saved draft. Restore uses core validation
+and guarded navigation; no receipt or review-edit intent is restored.
+
+**Clear saved copy** writes the adapter tombstone and keeps current tab answers.
+If another tab saved or cleared first, the write is refused. **Check saved copy**
+explicitly refreshes the available revision; then restore it or deliberately save
+your current answers over it. Invalid/old-version copies remain untouched; this
+consumer has no migration configured. Blocked storage or unavailable Web Locks
+leaves the memory form usable. Use fictitious details only, especially on shared
+devices. These controls are local branch work, not yet deployed.

@@ -39,9 +39,9 @@ test("keyboard errors, branch correction, active-only demo receipt", async ({
     page.getByRole("radio", { name: "Organisation", exact: true }),
   ).toBeFocused();
   await page.getByRole("radio", { name: "Individual" }).check();
-  await expect(page.getByRole("status")).toContainText(
-    "Hidden answers are kept",
-  );
+  await expect(
+    page.getByRole("status", { name: "Request navigation" }),
+  ).toContainText("Hidden answers are kept");
   await page.getByRole("button", { name: "Confirm changes" }).click();
   await expect(
     page.getByRole("heading", { name: "Check your answers" }),

@@ -1,3 +1,4 @@
+import { LoanDraftControls } from "./LoanDraftControls";
 import {
   ErrorSummary,
   useFlow,
@@ -80,9 +81,10 @@ export function LoanApp() {
                 : (step?.title ?? "Check your answers")}
             </h1>
             <p className="memory-note">
-              Memory only — reloading clears your answers.
+              Memory only by default — restore a saved draft below after
+              reloading.
             </p>
-            <div role="status">
+            <div role="status" aria-label="Request navigation">
               {recovered && (
                 <p className="notice">
                   That page is unavailable for your current answers. We’ve
@@ -263,6 +265,7 @@ export function LoanApp() {
                 </div>
               </>
             )}
+            {!receipt && <LoanDraftControls flow={flow} />}
           </section>
         </div>
       </main>

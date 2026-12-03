@@ -16,9 +16,9 @@ test("deep links recover without answers or fabricated receipts", async ({
     await page.goto(`/${base}/${target}`);
     await expect(page).toHaveURL(new RegExp(`${base}/step/equipment$`));
     await expect(page.locator("#flow-heading")).toBeFocused();
-    await expect(page.getByRole("status")).toContainText(
-      "That page is unavailable",
-    );
+    await expect(
+      page.getByRole("status", { name: "Request navigation" }),
+    ).toContainText("That page is unavailable");
     await expect(
       page.getByRole("heading", { name: "Your demo receipt" }),
     ).toHaveCount(0);
@@ -50,9 +50,9 @@ test("browser back/forward retain answers and replace obsolete branches", async 
   await page.getByRole("radio", { name: "Individual" }).check();
   await page.goForward();
   await expect(page).toHaveURL(new RegExp(`${base}/step/dates$`));
-  await expect(page.getByRole("status")).toContainText(
-    "That page is unavailable",
-  );
+  await expect(
+    page.getByRole("status", { name: "Request navigation" }),
+  ).toContainText("That page is unavailable");
   await page.goBack();
   await expect(page).toHaveURL(new RegExp(`${base}/step/borrower$`));
   await page.getByRole("radio", { name: "Organisation", exact: true }).check();

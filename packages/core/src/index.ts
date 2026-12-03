@@ -30,3 +30,8 @@ export type {
 } from "./submission.js";
 export { restoreDraft, importDraft, exportDraft } from "./drafts.js";
 export type { DraftEnvelope, DraftMigration, DraftRestore } from "./drafts.js";
+export {
+  importSubmissionAttempt,
+  exportSubmissionAttempt,
+} from "./submission-recovery.js";
+export type { SubmissionRecovery } from "./submission-recovery.js";

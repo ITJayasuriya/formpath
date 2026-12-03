@@ -720,3 +720,26 @@ A final test mutation targeted the writable draft rather than the read-only stat
 answer type; final type/lint/format checks pass. No required Linux CI has run for
 this branch; no merge/deploy/npm publication. The recovery adds one substantive
 unit beyond the already met target, not a second daily task.
+
+Recovery commit `075ce632cacd94da66ae8cd8b3038c2efaa5a814` recorded at 2026-12-02T16:18:27.930901+00:00. Daily target two retained;
+actual three meaningful commits including prior ed28a0a/89e59e8. Tested implementation
+is identical to the committed head; only final operational docs remain local.
+Own writer lock released after atomic checkpoint and automation memory update.
+
+## 3 December — submission attempt recovery (in progress)
+
+Day 9, retained branch `feat/rhf-answer-store`; daily target three. Added bounded
+`exportSubmissionAttempt`/`importSubmissionAttempt`: validate current flow/version,
+active-only valid payload and attempt key; restore immutable snapshots only as
+unknown, never a receipt. Hidden/unknown keys are rejected, not silently projected
+away from an already-sent attempt. No migration of attempted payloads. Existing
+submission reducer owns validation, snapshotting, retries and stale-call guards.
+Five regressions cover accepted-response-loss/reload/idempotent replay, saved-before-
+transport recovery, invalid metadata/payload, reordered keys/false/arrays and bounds.
+Check, 100 unit tests and production build pass. Initial fixture import mistake
+and checkpoint formatting corrected. Browser/packed verification follows.
+No dependencies or product UI changed. Earlier publication auto-review block
+remains; no push retry, PR, merge or deployment. Open PRs: #18 CI failed; #19 and
+#1 green but optional/unused tooling and deferred. #2 metadata transport failed;
+no claim of new verification. Issues #4–9 remain open. Next: reload/retry browser
+fixture, public tarball acceptance and contributor persistence protocol.

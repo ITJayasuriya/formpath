@@ -18,7 +18,7 @@ test("saved attempt survives reload and offline retry without duplicate acceptan
   });
   await page.goto("/");
   const first = await page.evaluate(async () => {
-    const { submissionTransition, exportSubmissionAttempt } =
+    const { submissionTransition } =
       // @ts-expect-error Vite browser-only source import
       await import("/packages/core/src/index.ts");
     const { loan, loanAnswers } =
@@ -34,11 +34,18 @@ test("saved attempt survives reload and offline retry without duplicate acceptan
       },
     );
     const request = begun.request!;
-    // Write-ahead: no transport until storage has succeeded.
-    localStorage.setItem(
-      "submission-fixture",
-      exportSubmissionAttempt(loan, request.attempt),
+    const { createBrowserSubmissionStore } =
+      // @ts-expect-error Vite browser-only source import
+      await import("/packages/react/src/submissionStore.ts");
+    const store = createBrowserSubmissionStore(
+      loan,
+      "recovery-test",
+      localStorage,
+      navigator.locks,
     );
+    // Write-ahead: no transport until storage has succeeded.
+    const saved = await store.stage(null, request.attempt);
+    if (saved.status !== "saved") throw new Error("Attempt was not saved");
     const result = await fetch("/synthetic-submit", {
       method: "POST",
       body: JSON.stringify(request.attempt),
@@ -55,33 +62,46 @@ test("saved attempt survives reload and offline retry without duplicate acceptan
   expect(server.acceptedCount).toBe(1);
   await page.reload();
   const restored = await page.evaluate(async () => {
-    const { importSubmissionAttempt } =
-      // @ts-expect-error Vite browser-only source import
-      await import("/packages/core/src/index.ts");
+    // Load the reducer before the offline action; reload clears module state.
+    // @ts-expect-error Vite browser-only source import
+    await import("/packages/core/src/index.ts");
     // @ts-expect-error Vite synthetic fixture import
     const { loan } = await import("/packages/core/fixtures/flows.ts");
-    return importSubmissionAttempt(
+    const { createBrowserSubmissionStore } =
+      // @ts-expect-error Vite browser-only source import
+      await import("/packages/react/src/submissionStore.ts");
+    return createBrowserSubmissionStore(
       loan,
-      localStorage.getItem("submission-fixture")!,
-    );
+      "recovery-test",
+      localStorage,
+      navigator.locks,
+    ).read();
   });
   expect(restored).toMatchObject({
-    status: "ready",
-    state: { status: "unknown", attempt: { id: "reload-browser-1" } },
+    status: "read",
+    pending: { status: "unknown", attempt: { id: "reload-browser-1" } },
   });
   await context.setOffline(true);
   const offline = await page.evaluate(async () => {
-    const { submissionTransition, importSubmissionAttempt } =
+    const { submissionTransition } =
       // @ts-expect-error Vite browser-only source import (already loaded before going offline)
       await import("/packages/core/src/index.ts");
     // @ts-expect-error Vite synthetic fixture import
     const { loan } = await import("/packages/core/fixtures/flows.ts");
-    const restored = importSubmissionAttempt(
+    const { createBrowserSubmissionStore } =
+      // @ts-expect-error Vite browser-only source import
+      await import("/packages/react/src/submissionStore.ts");
+    const restored = createBrowserSubmissionStore(
       loan,
-      localStorage.getItem("submission-fixture")!,
-    );
-    if (restored.status !== "ready") throw new Error("missing attempt");
-    const retry = submissionTransition(loan, restored.state, { type: "retry" });
+      "recovery-test",
+      localStorage,
+      navigator.locks,
+    ).read();
+    if (restored.status !== "read" || !restored.pending)
+      throw new Error("missing attempt");
+    const retry = submissionTransition(loan, restored.pending, {
+      type: "retry",
+    });
     const request = retry.request!;
     const result = await fetch("/offline-probe", {
       method: "POST",
@@ -102,17 +122,25 @@ test("saved attempt survives reload and offline retry without duplicate acceptan
   expect(server.acceptedCount).toBe(1);
   await context.setOffline(false);
   const recovered = await page.evaluate(async () => {
-    const { submissionTransition, importSubmissionAttempt } =
+    const { submissionTransition } =
       // @ts-expect-error Vite browser-only source import
       await import("/packages/core/src/index.ts");
     // @ts-expect-error Vite synthetic fixture import
     const { loan } = await import("/packages/core/fixtures/flows.ts");
-    const restored = importSubmissionAttempt(
+    const { createBrowserSubmissionStore } =
+      // @ts-expect-error Vite browser-only source import
+      await import("/packages/react/src/submissionStore.ts");
+    const restored = createBrowserSubmissionStore(
       loan,
-      localStorage.getItem("submission-fixture")!,
-    );
-    if (restored.status !== "ready") throw new Error("missing attempt");
-    const retry = submissionTransition(loan, restored.state, { type: "retry" });
+      "recovery-test",
+      localStorage,
+      navigator.locks,
+    ).read();
+    if (restored.status !== "read" || !restored.pending)
+      throw new Error("missing attempt");
+    const retry = submissionTransition(loan, restored.pending, {
+      type: "retry",
+    });
     const request = retry.request!;
     const response = await fetch("/synthetic-submit", {
       method: "POST",
@@ -131,4 +159,101 @@ test("saved attempt survives reload and offline retry without duplicate acceptan
   expect(requests).toHaveLength(2);
   expect(requests[1]).toEqual(requests[0]);
   expect(server.acceptedCount).toBe(1);
+});
+
+test("write-ahead store excludes competing tabs and guards clear with real Web Locks", async ({
+  page,
+  context,
+}) => {
+  await page.goto("/");
+  const peer = await context.newPage();
+  await peer.goto("/");
+  async function stage(tab: typeof page, id: string) {
+    return tab.evaluate(async (attemptId) => {
+      const { createBrowserSubmissionStore } =
+        // @ts-expect-error Vite browser-only source import
+        await import("/packages/react/src/submissionStore.ts");
+      const { submissionTransition } =
+        // @ts-expect-error Vite browser-only source import
+        await import("/packages/core/src/index.ts");
+      const { loan, loanAnswers } =
+        // @ts-expect-error Vite synthetic fixture import
+        await import("/packages/core/fixtures/flows.ts");
+      const store = createBrowserSubmissionStore(
+        loan,
+        "concurrent-test",
+        localStorage,
+        navigator.locks,
+      );
+      const begun = submissionTransition(
+        loan,
+        { status: "idle", sequence: 0 },
+        { type: "submit", answers: loanAnswers, attemptId },
+      );
+      return store.stage(null, begun.request!.attempt);
+    }, id);
+  }
+  const writes = await Promise.all([
+    stage(page, "first-tab"),
+    stage(peer, "second-tab"),
+  ]);
+  expect(writes.map((w) => w.status).sort()).toEqual(["conflict", "saved"]);
+  const result = await page.evaluate(async () => {
+    const { createBrowserSubmissionStore } =
+      // @ts-expect-error Vite browser-only source import
+      await import("/packages/react/src/submissionStore.ts");
+    const { loan } =
+      // @ts-expect-error Vite synthetic fixture import
+      await import("/packages/core/fixtures/flows.ts");
+    const store = createBrowserSubmissionStore(
+      loan,
+      "concurrent-test",
+      localStorage,
+      navigator.locks,
+    );
+    const read = store.read();
+    if (read.status !== "read" || !read.pending || !read.revision)
+      throw new Error("Missing saved attempt");
+    const replacement = await store.stage(read.revision, read.pending.attempt);
+    const cleared = await store.clear(read.revision);
+    if (cleared.status !== "saved") throw new Error("Clear failed");
+    const staleStage = await store.stage(read.revision, read.pending.attempt);
+    const newStage = await store.stage(cleared.revision, {
+      ...read.pending.attempt,
+      id: "new-attempt",
+    });
+    const staleClear = await store.clear(read.revision);
+    const blocked = createBrowserSubmissionStore(
+      loan,
+      "denied",
+      {
+        getItem: () => null,
+        setItem() {
+          throw new Error("quota");
+        },
+      },
+      navigator.locks,
+    );
+    const quota = await blocked.stage(null, read.pending.attempt);
+    return {
+      replacement: replacement.status,
+      staleStage: staleStage.status,
+      newStage: newStage.status,
+      staleClear: staleClear.status,
+      quota: quota.status,
+      pending: store.read(),
+    };
+  });
+  expect(result).toMatchObject({
+    replacement: "conflict",
+    staleStage: "conflict",
+    newStage: "saved",
+    staleClear: "conflict",
+    quota: "unavailable",
+    pending: {
+      status: "read",
+      pending: { status: "unknown", attempt: { id: "new-attempt" } },
+    },
+  });
+  await peer.close();
 });

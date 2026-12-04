@@ -7,23 +7,25 @@
   "completed_unit_ids": [
     "shared-draft-controls",
     "volunteer-draft-ui-and-packed-journeys",
-    "contributor-draft-recipe-and-evidence"
+    "contributor-draft-recipe-and-evidence",
+    "locked-write-ahead-submission-store"
   ],
   "actual_commit_shas": [
     "1a623a52814a06dee76f6e6a387d7296ae3d8386",
-    "f491efb2829cb9315c597fc8d2db0e17de985358"
+    "f491efb2829cb9315c597fc8d2db0e17de985358",
+    "a96a503b24d52f4b161a35bd7ffd1fe129582f13"
   ],
   "branch": "feat/rhf-answer-store",
   "open_pr": null,
   "last_tested_sha": "f491efb2829cb9315c597fc8d2db0e17de985358",
   "actual_test_results": [
-    "check passed;101 unit/boundary tests passed;production Vite build passed",
-    "Final isolated26 local Chromium/WebKit passed12.0s",
-    "Isolated tarballs ESM/types/SSR/Vite and Next production dynamicSSR+Chromium/WebKit hydration/focus/branch/consent/reload/restore/offlineclear/staletab/axe/200%text passed",
-    "Chromium desktop360px200%text draft screenshots inspected;liveHTTP200/footerfa3250f/errorfocus verified;no deploy/LinuxCI/localFirefox/manualSR"
+    "check passed;104 unit/boundary tests passed;production Vite build passed",
+    "Final stable-tree28 local Chromium/WebKit passed14.3s including write-ahead reload/offline/replay and real two-tab WebLocks/tombstones/quota",
+    "Packed ESM/types/SSR-safe store construction,Vite and Next production dynamicSSR+Chromium/WebKit hydration/draft journeys passed before key-prefix-only correction",
+    "LiveHTTP200/footerfa3250f/errorfocus verified;no deployment/newLinuxCI/localFirefox/manualSR"
   ],
-  "next_action": "Implement consumer write-ahead unknown-outcome submission UI; owner must authorize previously rejected branch push/PR, then exact-head Linux CI/review/normal merge/deploy",
-  "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
+  "next_action": "Integrate write-ahead store/core lifecycle into real consumer consent/restoring/unsent/unknown/retry UI with finite timeout; explicit owner branch-publication authorization still required before exact-head Linux CI/review/merge/deploy.",
+  "dirty_files": [],
   "blocker": "Previous automatic approval review rejected external publication for missing trusted user authorization. No retry/bypass/push/PR in this run.",
-  "updated_at": "2026-12-04T01:11:48.708620+00:00"
+  "updated_at": "2026-12-04T11:58:03.265521+00:00"
 }

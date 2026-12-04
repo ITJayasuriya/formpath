@@ -126,3 +126,47 @@ The fixture is not a hosted endpoint, durable database, production server or
 submission service. No Supabase deployment is needed for this contract.
 Run `npm test` for lifecycle/reference tests and `npm run test:consumer` to
 exercise the public API and declarations from actual isolated tarballs.
+
+## Browser write-ahead store
+
+The experimental React export `createBrowserSubmissionStore(flow, namespace,
+localStorage, navigator.locks)` implements the locked persistence boundary above.
+Construct it only after explicit saving consent; construction performs no reads.
+Use one stable namespace for a consumer across schema versions. Its key is
+separate from answer drafts. Browser reads belong in post-hydration actions,
+never in render. `read()` returns one of:
+
+- `read` with `revision` and `pending` (null or an unknown state);
+- `invalid` for malformed/incompatible metadata, which remains untouched;
+- `unavailable` for storage access failure.
+
+With a successful empty read, create the core transition and await
+`store.stage(read.revision, request.attempt)`. Only `saved` permits executing
+that returned request once. Serialize UI dispatch before awaiting storage, as
+well as using the store's cross-tab lock. A conflict returns the current read:
+show the existing attempt and explicitly resolve/retry it instead of creating a
+fresh key. Stage refuses to replace even an identical pending attempt; retries
+use the saved unknown state and the core `retry` transition, without staging it
+again. Do not hold a browser lock across the network call.
+
+`stage` validates with the core codec and atomically checks the latest revision
+under Web Locks before writing. Storage denial/quota failure, missing locks and
+invalid metadata prevent sending. Retain the unsent request in application
+memory and offer retry-saving; never fall through to transport after a failed
+save. An empty read alone does not grant permission to send.
+
+After definitive server success/rejection, `clear(savedRevision)` writes a
+revision tombstone. Use the revision for the attempt that actually resolved;
+never refresh that token in an old callback to force a clear. Unknown outcomes
+must keep their pending record. Stale clear/stage calls conflict, so old tabs
+cannot delete a newer attempt or silently recreate cleared work. Clearing an
+answer draft leaves submission metadata alone. This store cannot establish
+server acceptance, prevent storage eviction/tampering, or provide an authenticated
+recovery service. Restored local metadata never proves success.
+
+Real Web Locks/two-tab browser tests cover competing first writes, refusal to
+replace pending work, tombstones, stale completion and quota failure. The
+response-loss/offline/reload/replay fixture now uses this store and still proves
+one reference-server acceptance. Packed tests check public types and SSR-safe
+construction. Loan/volunteer submission UI integration remains open; no new
+public submission journey or deployed service is claimed.

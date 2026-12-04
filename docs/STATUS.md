@@ -907,3 +907,63 @@ keeping original attempt identity and immutable payload; then volunteer history,
 JSON draft transfer, full styled/headless patterns, locale/RTL/long-label fixtures,
 secure compatible Storybook, clean release/publishing and manual accessibility/
 external integration validation. Mandatory scope and 5 January deadline unchanged.
+
+Final local commits: `1a623a5`, `f491efb`, `a96a503`. The last changes only
+contributor documentation/evidence; runtime tested at `f491efb`. Final operational
+STATUS/RUN-STATE updates remain local for the next meaningful commit.
+
+### 4 December recovery — write-ahead persistence boundary
+
+Retained today's target four and prior three commits on `feat/rhf-answer-store`.
+Added experimental `createBrowserSubmissionStore`: explicit consent/capability
+injection, no render-time reads, core-validated write-ahead stage, cross-tab Web
+Locks and revision checks, immutable unknown-only reload, refusal to replace any
+pending attempt, and revision tombstones guarding stale completions. Answer draft
+clears cannot affect its distinct storage prefix. Missing locks, quota denial or
+invalid/incompatible metadata prevent sends; malformed data stays intact.
+This is the prerequisite for the real consumers' submission controls, not a
+completed submission UI or hosted service. No new dependencies or lock changes.
+
+Strict Thermo-Nuclear review kept domain validation/retry in core, one locked
+write path in the adapter and transport outside it. Resolved a potential storage
+namespace collision by separating the key prefix (with regression coverage),
+and separated malformed metadata from storage denial. No casts, generic storage
+framework, transport wrapper, file-size growth beyond 1k or unresolved structural
+finding. This is a change review; weekly whole-project audit remains as previously
+recorded. Ponytail applied; no UI changes requiring new visual/design claims.
+
+`npm run check`, 104 unit/boundary tests and production Vite build passed on the
+working implementation. Packed exports/types/SSR-safe construction and isolated
+Vite/Next production dynamic SSR + Chromium/WebKit hydration/draft journeys passed
+before the final storage-key-only correction. No package contents/declarations
+changed after that correction. Initial 28 local browser cases passed; updated
+write-ahead replay fixture initially lacked a preloaded reducer after reload,
+then a source edit/package rebuild during a browser run disturbed three WebKit
+cases. Corrected preload and required a stable-tree isolated final run; see
+checkpoint/final outcome below rather than treating the disturbed run as passing.
+Sandbox localhost denial was resolved through authorized local-test escalation.
+
+Live Chromium HTTP 200, footer `fa3250f` and focused validation summary verified.
+No deployment, new Linux CI, local Firefox or manual screen-reader run. Open PR
+triage: #18 grouped development upgrade remains quality-red/incompatible as
+previously reviewed; #19 unused-router patch and #1/#2 optional Actions majors
+quality-green/deferred. Issues #4–#9 remain open; none closed without evidence.
+
+External integration remains blocked by the previously recorded automatic
+publication rejection for missing trusted authorization. No retry/bypass/push/PR
+attempt here; owner must explicitly authorize publishing this existing branch
+and opening its PR, then exact-head Linux CI/review/normal merge/deploy can resume.
+Four calendar days of integration delay since 30 November; local implementation
+continues, final deadline 5 January unchanged, no completed-day/full-v1 claim.
+Next: compose this store/core lifecycle into consent/restoring/unsent/unknown/retry
+consumer controls with finite timeout, then verify both real consumers and packed
+Next integration. Volunteer history, JSON draft transfer, remaining patterns,
+locale/RTL/long labels, secure Storybook/docs, release and honest external/manual
+validation evidence remain mandatory work.
+
+Final stable-tree local run: all 28 Chromium/WebKit cases passed in 14.3s,
+including store-backed accepted-response-loss/reload/offline/replay (one synthetic
+server acceptance) and concurrent real-tab writes/stale clear/quota failure.
+104 unit/boundary tests, check and build passed. Fourth coherent daily unit is
+this guarded persistence implementation plus public API/packed type coverage,
+regressions and integration documentation; goal/UI/integration work remains open.

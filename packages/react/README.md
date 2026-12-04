@@ -28,3 +28,12 @@ changing flow identity or namespace. The component imports no CSS: style
 `draft-controls`, `draft-actions` and `secondary` in the consuming application.
 It is an English recipe; configurable translation and JSON transfer UI remain
 v1 work. Use the adapter directly for a different presentation or policy.
+
+Experimental `createBrowserSubmissionStore` accepts explicit storage/Web Locks
+capabilities after consent. `read()` returns pending attempts only as unknown;
+`stage(revision, attempt)` must return saved before transport, and cannot replace
+any pending attempt. `clear(revision)` is for definitive server resolution only.
+Revision tombstones protect newer attempts from stale tabs. Missing locks or
+storage errors fail closed; invalid saved data must be resolved without silently
+resetting to idle. See repository `docs/SUBMISSIONS.md`; this is a persistence
+boundary, not a transport dispatcher or a success/receipt store.

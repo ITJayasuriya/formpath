@@ -120,3 +120,28 @@ assert(Object.isFrozen(retry.request.attempt.payload));
 console.log(
   "Packed submission recovery declarations and immutable retry passed",
 );
+
+const { createBrowserSubmissionStore } =
+  await import("@formpath-internal/react");
+const submissionStore = createBrowserSubmissionStore(
+  definition,
+  "packed",
+  {
+    getItem() {
+      throw new Error("must not read during construction");
+    },
+    setItem() {
+      throw new Error("must not write without locks");
+    },
+  },
+  undefined,
+);
+const unsaved: import("@formpath-internal/react").SubmissionWrite =
+  await submissionStore.stage(null, started.request.attempt);
+assert.deepEqual(unsaved, { status: "unavailable" });
+assert.deepEqual(await submissionStore.clear("unused"), {
+  status: "unavailable",
+});
+console.log(
+  "Packed submission store declarations and SSR-safe construction passed",
+);

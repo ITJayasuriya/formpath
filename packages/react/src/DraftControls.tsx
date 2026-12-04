@@ -1,19 +1,22 @@
-import { useRef, useState } from "react";
-import {
-  createBrowserDraftStore,
-  type useFlow,
-} from "@formpath-internal/react";
-import { loan } from "../packages/core/fixtures/flows";
+import { useId, useRef, useState } from "react";
+import type { FlowDefinition } from "@formpath-internal/core";
+import { createBrowserDraftStore } from "./draftStore.js";
+import type { useFlow } from "./useFlow.js";
 
 type Store = ReturnType<typeof createBrowserDraftStore>;
 type Snapshot = ReturnType<Store["read"]>;
 
 /** Consumer policy: explicit consent and manual snapshots, never automatic writes. */
-export function LoanDraftControls({
+export function DraftControls({
   flow,
+  definition,
+  namespace,
 }: {
   flow: ReturnType<typeof useFlow>;
+  definition: FlowDefinition;
+  namespace: string;
 }) {
+  const headingId = useId();
   const [session, setSession] = useState<{
     store: Store;
     snapshot: Snapshot;
@@ -40,8 +43,8 @@ export function LoanDraftControls({
         clear
           ? null
           : {
-              flowId: loan.id,
-              schemaVersion: loan.version,
+              flowId: definition.id,
+              schemaVersion: definition.version,
               answers: flow.state.answers,
               activeStepId:
                 flow.state.location.type === "step"
@@ -72,8 +75,8 @@ export function LoanDraftControls({
   }
 
   return (
-    <aside className="draft-controls" aria-labelledby="draft-heading">
-      <h2 id="draft-heading">Keep a draft on this device</h2>
+    <aside className="draft-controls" aria-labelledby={headingId}>
+      <h2 id={headingId}>Keep a draft on this device</h2>
       <p>
         Memory only until you choose to save. Use fictitious details. Saved
         answers, including hidden answers, stay in this browser and may be seen
@@ -86,8 +89,8 @@ export function LoanDraftControls({
           onClick={() => {
             try {
               const store = createBrowserDraftStore(
-                loan,
-                "equipment-loan",
+                definition,
+                namespace,
                 window.localStorage,
                 navigator.locks,
               );

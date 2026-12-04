@@ -1,5 +1,5 @@
-import { LoanDraftControls } from "./LoanDraftControls";
 import {
+  DraftControls,
   ErrorSummary,
   useFlow,
   useFlowHistory,
@@ -265,7 +265,13 @@ export function LoanApp() {
                 </div>
               </>
             )}
-            {!receipt && <LoanDraftControls flow={flow} />}
+            {!receipt && (
+              <DraftControls
+                flow={flow}
+                definition={loan}
+                namespace="equipment-loan"
+              />
+            )}
           </section>
         </div>
       </main>

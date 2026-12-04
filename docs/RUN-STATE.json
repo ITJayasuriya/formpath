@@ -1,44 +1,26 @@
 {
   "schema_version": 1,
-  "local_date": "2026-12-03",
-  "state": "blocked_other",
-  "planned_daily_goal": "Durable validated unknown-outcome submission attempt recovery",
-  "commit_target": 3,
+  "local_date": "2026-12-04",
+  "state": "in_progress",
+  "planned_daily_goal": "Reuse consent-based draft controls in both Vite and Next consumers and verify packed SSR/reload/conflicts",
+  "commit_target": 4,
   "completed_unit_ids": [
-    "submission-recovery-codec",
-    "browser-reload-offline-retry",
-    "packed-recovery-and-write-ahead-protocol",
-    "loan-opt-in-manual-draft-controls"
+    "shared-draft-controls"
   ],
-  "actual_commit_shas": [
-    "0cdeb38d7f0c6323ed53bdb56b1e6b0d44744f63",
-    "8f09962e41dfe97adba78d2cccbda2bde1faa67a",
-    "ad9795648f19cfdc8a3807fa5317d1a134349512"
-  ],
+  "actual_commit_shas": [],
   "branch": "feat/rhf-answer-store",
   "open_pr": null,
-  "last_tested_sha": "ad9795648f19cfdc8a3807fa5317d1a134349512",
+  "last_tested_sha": "e6ad5b13e8b30f6877fde2c31b0e01f1d4e94ef0",
   "actual_test_results": [
-    "check,100 unit tests,build passed",
-    "20 local Chromium/WebKit tests passed in13.5s, includes actual reload/storage/offline/idempotent replay",
-    "Isolated tarball recovery types/immutable retry, ESM SSR,Vite and Next production dynamicSSR+Chromium/WebKit hydration passed",
-    "Final ad97956 check passed;100 unit tests/build and20 Chromium/WebKit passed on identical runtime;packed recovery and Next SSR/hydration passed before documentation-only final commit",
-    "Live Chromium full fa3250f revision and error focus verified;no deploy or Linux CI",
-    "Recovery consumer UI: check,100 unit tests,build and26 Chromium/WebKit passed12.7s; desktop/360px/200%text screenshots,keyboard consent,offline clear verified; live unchanged fa3250f."
+    "check passed",
+    "101 unit/boundary tests passed",
+    "production Vite build passed"
   ],
-  "next_action": "Add volunteer opt-in draft controls and write-ahead submission UI; owner authorization needed for prior rejected branch push/PR publication, then exact-head Linux CI/review/normal merge/deploy.",
+  "next_action": "Commit shared React draft pattern and SSR regression; finish isolated packed Next consent/reload/conflict verification",
   "dirty_files": [
-    "README.md",
-    "docs/alpha-integration.md",
     "docs/STATUS.md",
-    "docs/RUN-STATE.json",
-    "src/LoanApp.tsx",
-    "src/LoanDraftControls.tsx",
-    "src/style.css",
-    "tests/history.spec.ts",
-    "tests/setup.spec.ts",
-    "tests/loan-drafts.spec.ts"
+    "docs/RUN-STATE.json"
   ],
   "blocker": "Previous automatic approval review rejected external publication for missing trusted user authorization. No retry/bypass/push/PR in this run.",
-  "updated_at": "2026-12-03T11:46:05.181240+00:00"
+  "updated_at": "2026-12-04T01:09:03.229192+00:00"
 }

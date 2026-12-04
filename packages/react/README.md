@@ -12,10 +12,19 @@ composition contract and its current limits.
 Experimental `createBrowserDraftStore` is opt-in after consent/hydration. Pass browser
 storage and Web Locks explicitly; writes compare revisions, return conflicts and
 preserve deletion tombstones. No automatic restoration or persistence is enabled.
-See the repository's `docs/drafts.md` before integrating; submission-attempt durability
-and consent/save-status/conflict UI are still unfinished.
+See the repository's `docs/drafts.md` before integrating. Answer drafts are
+separate from durable submission attempts.
 
 `useFlow().restore(envelope, migrate?)` validates before replacing RHF answers and
 interaction state, then opens the guarded destination with heading focus. Failed
 imports preserve current input. Call only after explicit restoration consent; it
 does not read storage, save a draft or restore a successful submission.
+
+Experimental `DraftControls` composes the same adapter with English consent, manual
+save/check/restore/clear controls and a polite status region. It reads browser
+storage only after the enable action, never during render or hydration. Pass the
+same definition as `useFlow` and an application-owned namespace. Remount both when
+changing flow identity or namespace. The component imports no CSS: style
+`draft-controls`, `draft-actions` and `secondary` in the consuming application.
+It is an English recipe; configurable translation and JSON transfer UI remain
+v1 work. Use the adapter directly for a different presentation or policy.

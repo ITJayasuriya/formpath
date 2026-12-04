@@ -830,3 +830,35 @@ delay persists, local progress continues, January 5 deadline unchanged.
 Next: volunteer opt-in draft controls and durable submission orchestration;
 patterns/locales/RTL/Storybook/release and external validation remain open.
 Full v1 and daily integration are not complete.
+
+Recovery commit: `e6ad5b13e8b30f6877fde2c31b0e01f1d4e94ef0`; four substantive
+commits today against retained target three. Final check passed immediately
+before this commit on identical runtime/tests. Final operational docs remain
+local for the next meaningful commit. Own writer lock released on exit.
+
+## 4 December — shared consent-based draft pattern (in progress)
+
+Day 10, retained branch `feat/rhf-answer-store`; random daily target four.
+Extracted the existing loan controls into experimental React `DraftControls`
+for actual Vite/Next reuse: definition/namespace stay consumer-owned, unique
+React heading IDs support multiple instances, no browser read during SSR or
+hydration, no automatic write or restore. Core/store still own all validation,
+revision comparison, Web Locks and tombstones. No duplicated persistence policy
+or dependencies. Strict structural review found no new wrapper/renderer or
+file-size regression; shared component replaces the loan-only implementation.
+
+Working-tree check, 101 unit/boundary tests and production build pass. All 26
+local Chromium/WebKit journeys passed in 13.0s, but a concurrent package rebuild
+triggered a Vite HMR warning; isolated final browser rerun is planned. New SSR
+test checks deterministic consent-only output and distinct heading IDs.
+Packed production Next volunteer durability coverage is being verified next.
+
+PR triage: #18 still red and proposes incompatible dependencies/known Firefox
+regression; #19 unused router and #1/#2 optional Actions majors green and deferred.
+Issues #4–#9 remain open. Prior automatic review rejected remote publication
+for missing trusted user authorization; no bypass/push/PR/merge/deploy attempted.
+The public site remains the older `fa3250f` loan alpha until integration.
+Next: finish the volunteer packed browser journey and inspect actual screenshots,
+then document the pattern and submission boundary. Submission UI, full styled/
+headless patterns, locales/RTL, secure Storybook, release and human validation
+remain unfinished; 5 January deadline unchanged.

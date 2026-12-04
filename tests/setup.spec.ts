@@ -112,3 +112,28 @@ test("mobile date-order recovery, back retention and error semantics", async ({
     ),
   ).toBe(true);
 });
+
+test("enlarged mobile heading stays inside its visible focus boundary", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 900 });
+  await page.goto("/");
+  await page.evaluate(() => {
+    document.documentElement.style.fontSize = "200%";
+  });
+  const heading = page.getByRole("heading", {
+    name: "Choose equipment",
+    exact: true,
+  });
+  await heading.focus();
+  expect(
+    await heading.evaluate((element) => {
+      const box = element.getBoundingClientRect();
+      const range = document.createRange();
+      range.selectNodeContents(element);
+      return [...range.getClientRects()].every(
+        (line) => line.left >= box.left - 1 && line.right <= box.right + 1,
+      );
+    }),
+  ).toBe(true);
+});

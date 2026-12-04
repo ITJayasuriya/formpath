@@ -1058,3 +1058,25 @@ d5d69a2 passed (47363354495), including packed Next and all three engines; the
 security commit needs a fresh green required check before merge. Structural review
 found no new source abstraction or workflow privilege change. Existing human pilot
 and manual accessibility gaps remain open.
+
+### Hosted integration and enlarged-text follow-up
+
+PR20 merged normally at reviewed green1c2aaa2 as3fca0e0. Exact trees agree;
+local108tests/build passed. Dirty-checkpoint deployment was rejected by automatic
+review; preserved operational edits in stash and rebuilt/deployed a verified clean
+exact-main checkout instead (267d121f). Restored checkpoint without conflicts.
+All16 hosted Chromium/WebKit loan/history/draft/error/receipt journeys passed;
+HTTP200/full3fca0e0 footer, explicit consent/save/reload/restore/heading focus pass.
+Desktop/360px screenshots inspected. At200% text, the global scroll-width assertion
+passed but screenshot review found equipment extending8.6px beyond its heading
+content box/focus outline. Text remained within the viewport; no document clipping
+was claimed. Added range-rectangle regression, reproduced failure in Chromium and
+WebKit, and applied overflow-wrap:anywhere to the existing heading rule. No type
+scale, content, focus policy or design-direction change. Ponytail/Thermo-Nuclear
+review keeps one CSS fix and tests rendered behavior; Better Typography and
+Interface Design applied. Follow-up PR/required CI and a corrected deployment
+remain necessary; no owner approval or credential blocker remains.
+
+Heading follow-up verification: check/build and all32local Chromium/WebKit cases
+passed12.8s after both engines reproduced the pre-fix failure. Required Linux CI
+is next. No additional package/dependency or application logic change.

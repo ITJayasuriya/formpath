@@ -17,20 +17,28 @@
     "a96a503b24d52f4b161a35bd7ffd1fe129582f13",
     "8d4a411db918a5a8ff19ad10616d3cfe9097c8f6",
     "cb00b492182475329f834d4e7a4d6845345f610d",
-    "d5d69a27f8ce51eb6853b3013b9b139432c601bf"
+    "d5d69a27f8ce51eb6853b3013b9b139432c601bf",
+    "1c2aaa23f6d305b7cecab0bb6c9780bbd44f3c96"
   ],
-  "branch": "feat/rhf-answer-store",
+  "branch": "fix/mobile-heading-wrap",
   "open_pr": "https://github.com/ITJayasuriya/formpath/pull/20",
-  "last_tested_sha": "cb00b492182475329f834d4e7a4d6845345f610d",
+  "last_tested_sha": "1c2aaa23f6d305b7cecab0bb6c9780bbd44f3c96",
   "actual_test_results": [
     "check passed;108 unit/boundary tests passed;production Vite build passed",
     "Final stable-tree30 local Chromium/WebKit passed12.4s including bounded deadline/replay,write-ahead reload/offline and cross-tab conflicts",
     "Isolated packed public exports/types/Node timers/ESM/SSR,Vite and Next production dynamicSSR+Chromium/WebKit hydration/draft journeys passed",
     "LiveHTTP200/footerfa3250f/errorfocus verified;no deployment/newLinuxCI/localFirefox/manualSR",
-    "Security update:full npm audit zero;Wrangler4.171.0/cross-spawn7.1.2/ws8.23.1;check108testsbuild pass;prior d5d69a2 LinuxCI47363354495 green before security update"
+    "Security update:full npm audit zero;Wrangler4.171.0/cross-spawn7.1.2/ws8.23.1;check108testsbuild pass;prior d5d69a2 LinuxCI47363354495 green before security update",
+    "Required LinuxCI47363999440 success at exact head1c2aaa2;all108unit,packedNext3engines and45product/browser cases pass"
   ],
-  "next_action": "Push reviewed security fixes and wait for fresh exact-head Linux CI; normal SHA-bound squash merge then checked-main deployment and hosted journeys.",
+  "next_action": "Check/build/32localChromiumWebKit pass12.8s after reproduced heading regression. Publish minimal follow-upPR;exact-head greenLinuxCI thennormalmerge/cleanbuild/deploy/hostedregression.",
   "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
   "blocker": null,
-  "updated_at": "2026-12-04T15:21:45.681704+00:00"
+  "updated_at": "2026-12-04T16:04:55.049350+00:00",
+  "merge_sha": "3fca0e026c877050919c343e24c96b6a2f93990e",
+  "deployment": {
+    "id": "267d121f",
+    "revision": "3fca0e026c877050919c343e24c96b6a2f93990e",
+    "url": "https://isuru-formpath.pages.dev"
+  }
 }

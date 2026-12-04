@@ -71,8 +71,9 @@ never reads browser globals or storage. No React effect automatically enables it
   Web Locks, or on storage/lock/quota failure, return `unavailable` and keep the
   memory form usable. No unsafe unlocked fallback is used.
 
-Subscribe to the browser `storage` event for `store.key` when building the UI;
-re-read and offer a choice, without replacing focused input. Locking protects
+A UI may subscribe to the browser `storage` event for `store.key`; re-read and
+offer a choice without replacing focused input. The shared manual controls
+instead detect stale revisions on write and require an explicit saved-copy check. Locking protects
 cooperating FormPath writers in the same origin/storage partition. It cannot
 protect against arbitrary scripts, manual storage clearing, eviction or user
 changes outside the adapter. Storage is not encryption or backup. Offer explicit
@@ -84,8 +85,10 @@ These are answer drafts, not durable submission recovery. They intentionally
 reject submission-attempt metadata. Consumers must not enable reload-and-resubmit
 for an unknown transport outcome using only this envelope: the original key and
 immutable payload must be durably retained by the separate submission integration.
-Persisted attempt restoration, consent/conflict/save-status UI and browser
-reload/restore journeys in both consumers remain mandatory v1 work.
+Core persisted-attempt import/export is implemented separately. Both consumers
+now provide consent/manual save/check/restore/clear UI with browser reload and
+conflict coverage. Application submission write-ahead/retry UI and JSON draft
+transfer UI remain mandatory v1 work.
 
 ## Verification
 
@@ -101,4 +104,35 @@ Strict review kept persistence outside the navigation reducer and RHF answer
 store. One serialized core envelope is the storage payload; this removes duplicate
 validation and unchecked decoding during save. Tombstones replace a separate
 deleted-state mode and prevent an ABA reset to the initial null revision. No new
-dependency or change to the existing example UI.
+dependency. The original storage boundary is unchanged by shared draft controls.
+
+## Ready-made English controls or a headless adapter
+
+```tsx
+const flow = useFlow(definition);
+return (
+  <DraftControls
+    flow={flow}
+    definition={definition}
+    namespace="my-application"
+  />
+);
+```
+
+Import both from `@formpath-internal/react` while packages remain private. Render
+the controls outside your form so their buttons cannot submit it. The definition
+must match the flow; remount the binding and controls if definition identity or
+namespace changes. Do not share a namespace across independent application
+contexts. The adapter also includes the flow ID in its key.
+
+This recipe contains English copy and imports no CSS. Applications style
+`.draft-controls`, `.draft-actions` and `.secondary`; the volunteer example uses
+its existing green/linen palette and the loan uses its own paper/ink tokens.
+The heading uses a stable React ID and status messages are polite announcements.
+Nothing reads storage during SSR, render or hydration; explicit enable reads,
+manual save writes and explicit restore calls the existing validated `restore`.
+Invalid or migration-needed copies are kept untouched with writes disabled.
+
+For a different language, export/import UI, proactive cross-tab notifications or
+a different consent policy, compose `createBrowserDraftStore` and `flow.restore`
+directly. Do not duplicate core validation or bypass revision conflicts.

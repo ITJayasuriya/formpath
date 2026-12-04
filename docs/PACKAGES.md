@@ -14,11 +14,11 @@ There is no package watch process yet. `npm test`, `npm run check` and
 
 - `@formpath-internal/core`: definition parsing/inference, active path/payload,
   validation and pure transitions. Zod is its sole runtime dependency; no React.
-- `@formpath-internal/react`: `useFlow`, optional `useFlowHistory`, `ErrorSummary`
+- `@formpath-internal/react`: `useFlow`, optional `useFlowHistory`, `ErrorSummary`, experimental English `DraftControls`
   and ID-only hash helpers. React is a peer, never bundled. The ESM entry retains
   `use client`; it does not read browser state during server render.
-- Loan UI, English error messages, labels, fixtures and CSS remain application
-  owned. These packages do not export primitive inputs, a renderer or a theme.
+- Loan UI, English field errors, labels, fixtures and CSS remain application
+  owned. The optional draft-controls recipe supplies its own English consent copy. These packages do not export primitive inputs, a renderer or a theme.
   Styled/headless pattern documentation and explicit theme exports remain v1 work.
 
 Only root named exports are public. Relative source imports, fixtures and private

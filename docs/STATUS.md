@@ -872,3 +872,38 @@ conflict recovery. Desktop/360px/200% text screenshots inspected: readable,
 wrapped controls, no horizontal overflow. Final footer/SSR consent assertion packed rerun passed on both engines.
 Live Chromium returned HTTP 200, footer `fa3250f`, failed-next error focus passed;
 no deployment. No local Firefox or manual screen-reader claim.
+
+### 4 December local delivery and review
+
+Final runtime revision: `f491efb` (shared controls in `1a623a5`). Check, 101
+unit/boundary tests, Vite build passed. Final isolated local browser suite:
+26 Chromium/WebKit passed in 12.0s without concurrent package rebuilding. Final
+packed production Next raw SSR/consent, hydration, focus, hidden branch review,
+reload/restore, multi-tab conflict, offline clear, axe and 200% text passed in
+Chromium/WebKit. Inspected Chromium desktop/360px/200% draft screenshots.
+No Linux CI/local Firefox/manual screen reader or new deployment was run.
+Initial sandbox port/npm-cache denials were resolved using authorized test
+escalation; no product test was skipped. Vite's documented RSC-directive warning
+in the browser-only pack build is expected; production Next passed.
+
+Thermo-Nuclear review: reuse the existing adapter and core restore, keep all
+transport and storage policy out of RHF, replace the consumer-only module rather
+than copy it. Stable React IDs resolve duplicate draft headings. Corrected the
+volunteer footer's stale reload claim during visual review. No dependency/lockfile
+change, cast, new validation engine or unresolved structural finding. The English
+recipe and static definition/namespace remount contract are explicit limitations.
+
+Three coherent local units (shared pattern, Next integration/regressions,
+contributor recipe/evidence) against a target of four; no fourth padding commit.
+Integration remains blocked by the previously recorded automatic approval
+rejection of push/PR publication for missing trusted authorization. No retry or
+bypass. Owner action: explicitly authorize publishing this existing implementation
+branch and opening its PR, then exact-head Linux CI/review/normal merge/deploy.
+Four calendar days of integration delay since 30 November; local implementation
+has continued, but no completed integration day or full v1 is claimed.
+
+Next concrete work: consumer write-ahead submission/unknown-outcome recovery UI,
+keeping original attempt identity and immutable payload; then volunteer history,
+JSON draft transfer, full styled/headless patterns, locale/RTL/long-label fixtures,
+secure compatible Storybook, clean release/publishing and manual accessibility/
+external integration validation. Mandatory scope and 5 January deadline unchanged.

@@ -1,27 +1,29 @@
 {
   "schema_version": 1,
   "local_date": "2026-12-04",
-  "state": "in_progress",
+  "state": "blocked_other",
   "planned_daily_goal": "Reuse consent-based draft controls in both Vite and Next consumers and verify packed SSR/reload/conflicts",
   "commit_target": 4,
   "completed_unit_ids": [
     "shared-draft-controls",
-    "volunteer-draft-ui-and-packed-journeys"
+    "volunteer-draft-ui-and-packed-journeys",
+    "contributor-draft-recipe-and-evidence"
   ],
-  "actual_commit_shas": ["1a623a5"],
+  "actual_commit_shas": [
+    "1a623a52814a06dee76f6e6a387d7296ae3d8386",
+    "f491efb2829cb9315c597fc8d2db0e17de985358"
+  ],
   "branch": "feat/rhf-answer-store",
   "open_pr": null,
-  "last_tested_sha": "e6ad5b13e8b30f6877fde2c31b0e01f1d4e94ef0",
+  "last_tested_sha": "f491efb2829cb9315c597fc8d2db0e17de985358",
   "actual_test_results": [
-    "check passed",
-    "101 unit/boundary tests passed",
-    "production Vite build passed",
-    "26 Chromium/WebKit passed13.0s; concurrent rebuild warning, isolated rerun pending",
-    "Final isolated tarballs ESM/types/SSR/Vite/Next production dynamic SSR plus Chromium/WebKit hydration/consent/draft reload/conflict/offline/axe/200%text passed",
-    "Live HTTP200/footer fa3250f and error focus verified"
+    "check passed;101 unit/boundary tests passed;production Vite build passed",
+    "Final isolated26 local Chromium/WebKit passed12.0s",
+    "Isolated tarballs ESM/types/SSR/Vite and Next production dynamicSSR+Chromium/WebKit hydration/focus/branch/consent/reload/restore/offlineclear/staletab/axe/200%text passed",
+    "Chromium desktop360px200%text draft screenshots inspected;liveHTTP200/footerfa3250f/errorfocus verified;no deploy/LinuxCI/localFirefox/manualSR"
   ],
-  "next_action": "Commit verified volunteer draft integration, then run isolated local browsers and commit contributor recipe/evidence",
-  "dirty_files": ["docs/STATUS.md", "docs/RUN-STATE.json"],
+  "next_action": "Implement consumer write-ahead unknown-outcome submission UI; owner must authorize previously rejected branch push/PR, then exact-head Linux CI/review/normal merge/deploy",
+  "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
   "blocker": "Previous automatic approval review rejected external publication for missing trusted user authorization. No retry/bypass/push/PR in this run.",
-  "updated_at": "2026-12-04T01:11:02.630727+00:00"
+  "updated_at": "2026-12-04T01:11:48.708620+00:00"
 }

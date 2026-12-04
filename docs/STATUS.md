@@ -1018,3 +1018,18 @@ CI/review/normal merge/deploy. Four calendar days of integration delay since
 restoring, unsent-save, unknown/retry and conflict UI, then packed Next verification.
 Volunteer history, JSON transfer, styled/headless patterns, locales/RTL/long-labels,
 secure Storybook, release and manual/external evidence remain mandatory.
+
+Recovery commit: `cb00b492182475329f834d4e7a4d6845345f610d`; five actual daily commits against the retained target four.
+All runtime verification above applies to this commit; final SHA/checkpoint
+operational updates remain local for the next meaningful implementation commit.
+
+### 4 December — owner-authorized integration resumed
+
+The owner explicitly confirmed approval in chat for this scheduled task. The
+prior publication-authorization blocker is cleared. Resume publishing the
+existing `feat/rhf-answer-store` branch; no target reroll, disconnected branch,
+new scheduler or duplicate implementation. Reviewed accumulated diff from main
+`fa3250f`: canonical core validation/retry, RHF sole answer ownership, opt-in
+locked draft/submission storage, packed dynamic Next boundary, dependencies and
+read-only CI. Required exact-head Linux CI remains a merge gate. Runtime tests
+remain those recorded for `cb00b49`; this checkpoint changes documentation only.

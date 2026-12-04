@@ -1033,3 +1033,28 @@ new scheduler or duplicate implementation. Reviewed accumulated diff from main
 locked draft/submission storage, packed dynamic Next boundary, dependencies and
 read-only CI. Required exact-head Linux CI remains a merge gate. Runtime tests
 remain those recorded for `cb00b49`; this checkpoint changes documentation only.
+
+Published existing branch and opened PR https://github.com/ITJayasuriya/formpath/pull/20
+at `d5d69a2` (documentation-only authorization checkpoint after tested `cb00b49`).
+Production npm audit reports zero advisories. Neither codex nor codex-automation
+labels exist, so neither was fabricated. Required Linux CI is pending; merge and
+deployment remain gated on the reviewed current head passing.
+
+Integration security review found new development-tool advisories despite a clean
+production audit. Resolved with exact Wrangler 4.171.0 (supported Node >=22.12,
+project Node24), its matching Miniflare/workerd updates and ws8.23.1, plus
+cross-spawn7.1.2 within ESLint's existing7.x range. No overrides, major upgrades,
+application dependency changes or unrelated Dependabot merges. Full npm audit now
+reports zero vulnerabilities. Reviewed complete lockfile diff and registry engines.
+References: https://github.com/advisories/GHSA-ghv9-86vm-4v8m and
+https://github.com/advisories/GHSA-37g9-w4hg-h9qr. Windows argument injection and
+WebSocket pong buffering concern tooling here; neither entered the client bundle.
+
+Check/108 tests/build pass after these updates. An initial check caught checkpoint
+JSON formatting and was corrected; that failed check is not passing evidence.
+Wrangler4.171.0 starts; sandbox denied its log-file write, so actual deployment
+will use the existing authorized escalation. First exact-head Linux CI on
+d5d69a2 passed (47363354495), including packed Next and all three engines; the
+security commit needs a fresh green required check before merge. Structural review
+found no new source abstraction or workflow privilege change. Existing human pilot
+and manual accessibility gaps remain open.

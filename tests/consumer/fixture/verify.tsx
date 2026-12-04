@@ -145,3 +145,23 @@ assert.deepEqual(await submissionStore.clear("unused"), {
 console.log(
   "Packed submission store declarations and SSR-safe construction passed",
 );
+
+const { executeSubmission } = await import("@formpath-internal/react");
+assert.deepEqual(
+  await executeSubmission(adapter, started.request.attempt, 1000),
+  {
+    type: "success",
+    receiptId: "demo-packed-1",
+  },
+);
+assert.deepEqual(
+  await executeSubmission(
+    () => new Promise(() => {}),
+    started.request.attempt,
+    5,
+  ),
+  {
+    type: "unknown",
+  },
+);
+console.log("Packed bounded submission execution and Node-safe timers passed");

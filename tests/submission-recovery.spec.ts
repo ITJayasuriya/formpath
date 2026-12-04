@@ -257,3 +257,74 @@ test("write-ahead store excludes competing tabs and guards clear with real Web L
   });
   await peer.close();
 });
+
+test("transport deadline preserves an accepted attempt for identical browser replay", async ({
+  page,
+}) => {
+  const server = createSubmissionServer(loan);
+  const requests: unknown[] = [];
+  let release!: () => void;
+  const heldResponse = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  await page.route("**/deadline-submit", async (route) => {
+    const attempt: unknown = route.request().postDataJSON();
+    requests.push(attempt);
+    const result = server.submit(attempt);
+    if (requests.length === 1) await heldResponse;
+    await route.fulfill({ json: result });
+  });
+  await page.goto("/");
+  try {
+    const statuses = await page.evaluate(async () => {
+      const { executeSubmission } =
+        // @ts-expect-error Vite browser-only source import
+        await import("/packages/react/src/executeSubmission.ts");
+      const { submissionTransition } =
+        // @ts-expect-error Vite browser-only source import
+        await import("/packages/core/src/index.ts");
+      const { loan, loanAnswers } =
+        // @ts-expect-error Vite synthetic fixture import
+        await import("/packages/core/fixtures/flows.ts");
+      const adapter = async (attempt: unknown) => {
+        const response = await fetch("/deadline-submit", {
+          method: "POST",
+          body: JSON.stringify(attempt),
+        });
+        return response.json();
+      };
+      const begun = submissionTransition(
+        loan,
+        { status: "idle", sequence: 0 },
+        {
+          type: "submit",
+          answers: loanAnswers,
+          attemptId: "browser-deadline",
+        },
+      );
+      const request = begun.request!;
+      const uncertain = submissionTransition(loan, begun.state, {
+        type: "resolve",
+        request,
+        result: await executeSubmission(adapter, request.attempt, 500),
+      });
+      const retry = submissionTransition(loan, uncertain.state, {
+        type: "retry",
+      });
+      const replay = retry.request!;
+      const confirmed = submissionTransition(loan, retry.state, {
+        type: "resolve",
+        request: replay,
+        result: await executeSubmission(adapter, replay.attempt, 5000),
+      });
+      return { first: uncertain.state.status, final: confirmed.state.status };
+    });
+    expect(statuses).toEqual({ first: "unknown", final: "succeeded" });
+    expect(requests).toHaveLength(2);
+    expect(requests[1]).toEqual(requests[0]);
+    expect(server.acceptedCount).toBe(1);
+  } finally {
+    release();
+    await page.unrouteAll({ behavior: "wait" });
+  }
+});

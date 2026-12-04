@@ -37,3 +37,11 @@ Revision tombstones protect newer attempts from stale tabs. Missing locks or
 storage errors fail closed; invalid saved data must be resolved without silently
 resetting to idle. See repository `docs/SUBMISSIONS.md`; this is a persistence
 boundary, not a transport dispatcher or a success/receipt store.
+
+Experimental `executeSubmission(adapter, attempt, timeoutMs)` calls transport once
+with the exact attempt and returns unknown on rejection or deadline. Pass a
+positive integer timeout (at most 2,147,483,647 ms). It clears its timer on
+settlement and observes late rejections; it neither cancels server work nor
+retries. Invoke only after required write-ahead saving, then resolve through the
+core using the original request. No storage access, UI state or dispatch is
+implicit.

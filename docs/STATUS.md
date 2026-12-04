@@ -1,6 +1,6 @@
 # Status
 
-Stage: local loan/volunteer draft integration; public alpha, publication and full v1 remain incomplete.
+Stage: local draft integration and bounded submission transport; consumer submission UI, publication and full v1 remain incomplete.
 Delivery window: 25 November 2026–5 January 2027. Day 10 of 42.
 
 ## 25 November — delivered
@@ -967,3 +967,54 @@ server acceptance) and concurrent real-tab writes/stale clear/quota failure.
 104 unit/boundary tests, check and build passed. Fourth coherent daily unit is
 this guarded persistence implementation plus public API/packed type coverage,
 regressions and integration documentation; goal/UI/integration work remains open.
+
+Recovery commit: `8d4a411db918a5a8ff19ad10616d3cfe9097c8f6` (four total daily commits, retained target four).
+Tested implementation is this revision; final operational SHA/checkpoint updates
+remain local for the next meaningful change. No push/PR/merge/deploy performed.
+
+### 4 December later recovery — bounded submission transport
+
+Retained daily target four and all four prior commits; added one necessary
+submission unit, not a new daily goal. Experimental React export
+`executeSubmission(adapter, attempt, timeoutMs)` invokes transport once with the
+original attempt, returns unknown on timeout/throw/rejection and clears its timer.
+It observes late rejections and ignores late responses; no retry, storage access,
+state dispatch or cancellation is implicit. Invalid timer ranges fail before
+transport. Pure core remains effect-free and still validates adapter results.
+Synchronous blocking/browser suspension cannot be bounded by JavaScript timers;
+server idempotency and durable recovery remain consumer responsibilities.
+
+Check, 108 unit/boundary tests and production Vite build passed. Four new unit
+cases cover accepted hanging calls, identical immutable replay with one server
+acceptance, unknown blocking fresh attempts, late success/rejection, timer cleanup
+and invalid configuration. Final stable-tree local suite: 30 Chromium/WebKit cases
+passed in 12.4s, including an intercepted accepted-but-held HTTP response and
+identical retry. Isolated tarballs passed ESM/public declarations/Node execution,
+Vite production build and Next production dynamic SSR + Chromium/WebKit
+hydration/draft journeys. Initial sandbox port/cache denials were resolved via
+authorized test escalation; no failed attempt is counted as a passing test.
+The existing Vite use-client directive warning remains benign for that client-only
+consumer; Next explicitly tests the preserved directive and hydration boundary.
+
+Thermo-Nuclear review: one bounded effect function outside core; reused the
+canonical request/retry/resolve contract and test server. No parallel submission
+state machine, generic transport framework, casts, new dependencies or >1k-line
+file growth. No actionable structural finding remains for this change. Ponytail
+applied; no UI changes or new visual/manual accessibility claims.
+
+PR triage rechecked current heads: #18 CI failure (46178638510), incompatible
+TypeScript/Playwright upgrades remain deferred; #19 CI success (46247171382),
+#1/#2 CI success (46178539618/46178546526), all optional/unneeded for this unit.
+Issues #4–#9 remain open. Live Chromium HTTP 200, full revision
+`fa3250feb580e95b4775e3876637656f05d3512f` and validation-summary focus verified.
+No deployment, new Linux CI, local Firefox, manual screen reader or npm publish.
+
+Publication remains blocked by the prior automatic approval review rejection for
+missing trusted authorization; no push/PR retry or bypass in this run. Explicit
+owner authorization of branch push/PR is still needed before exact-head Linux
+CI/review/normal merge/deploy. Four calendar days of integration delay since
+30 November remain material; no completed-day or v1 claim, deadline still
+5 January. Next: compose store/core/executor into actual consumer consent,
+restoring, unsent-save, unknown/retry and conflict UI, then packed Next verification.
+Volunteer history, JSON transfer, styled/headless patterns, locales/RTL/long-labels,
+secure Storybook, release and manual/external evidence remain mandatory.

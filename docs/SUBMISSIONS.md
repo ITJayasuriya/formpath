@@ -26,6 +26,26 @@ aborted its work. Clear timeout resources when the call settles. Sequence and
 attempt-identity guards ignore responses from earlier transport calls. The
 sequence identifies a call; the attempt ID identifies the logical submission.
 
+The experimental React-package executor can supply this deadline without
+putting effects in the pure core:
+
+```ts
+const result = await executeSubmission(adapter, request.attempt, 15_000);
+// Dispatch using the original request after committing the submitting state.
+dispatch({ type: "resolve", request, result });
+```
+
+Import `executeSubmission` from the React package. Choose a positive integer
+`timeoutMs` no greater than 2,147,483,647; invalid configuration rejects before
+calling transport. The executor invokes the adapter once with the same attempt,
+returns unknown on synchronous throw, rejection or timeout, and clears the timer
+when settled. It observes late rejections and ignores late results. It does not
+abort underlying work, retry, save, dispatch, or validate adapter results: the
+core resolution boundary still handles malformed responses. No timeout can stop
+a synchronously blocking adapter or run while the browser suspends JavaScript.
+Adapters may implement transport cancellation themselves, but cancellation still
+does not prove server rejection. Durable recovery remains necessary for reload.
+
 | Result                        | Meaning                                             | Permitted action                                               |
 | ----------------------------- | --------------------------------------------------- | -------------------------------------------------------------- |
 | `success` with `receiptId`    | Adapter confirms acceptance                         | Show the confirmed receipt; no further sends in this lifecycle |

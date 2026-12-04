@@ -4,11 +4,15 @@ import {
   useFlowHistory,
   ErrorSummary,
 } from "@formpath-internal/react";
+import { type DraftRestore } from "@formpath-internal/core";
 import { definition } from "./flow.js";
 
 export function Consumer() {
   const flow = useFlow(definition);
   const recovered = useFlowHistory(definition, flow);
+  // Compile the emitted hook method against the public core restoration contract.
+  const restore: (input: unknown) => DraftRestore = flow.restore;
+  void restore;
   return (
     <main ref={flow.root}>
       <h1 id="flow-heading" tabIndex={-1}>

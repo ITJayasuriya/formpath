@@ -3,7 +3,7 @@
 The two private workspaces are buildable development artifacts, not published npm
 packages. Node 24, TypeScript 6.0.3 and React 19.3.1 are currently tested. Do not
 advertise other React versions or CommonJS support. Browser ESM and Node ESM are
-supported by the current checks; Next.js hydration remains a separate gate.
+supported by the current checks; the volunteer consumer also verifies Next.js SSR/hydration locally.
 
 Run `npm ci`, then `npm run dev`. The predev hook builds the package exports.
 After changing package source, rerun `npm run build:packages` (or restart dev).
@@ -14,11 +14,11 @@ There is no package watch process yet. `npm test`, `npm run check` and
 
 - `@formpath-internal/core`: definition parsing/inference, active path/payload,
   validation and pure transitions. Zod is its sole runtime dependency; no React.
-- `@formpath-internal/react`: `useFlow`, optional `useFlowHistory`, `ErrorSummary`
+- `@formpath-internal/react`: `useFlow`, optional `useFlowHistory`, `ErrorSummary`, experimental English `DraftControls`
   and ID-only hash helpers. React is a peer, never bundled. The ESM entry retains
   `use client`; it does not read browser state during server render.
-- Loan UI, English error messages, labels, fixtures and CSS remain application
-  owned. These packages do not export primitive inputs, a renderer or a theme.
+- Loan UI, English field errors, labels, fixtures and CSS remain application
+  owned. The optional draft-controls recipe supplies its own English consent copy. These packages do not export primitive inputs, a renderer or a theme.
   Styled/headless pattern documentation and explicit theme exports remain v1 work.
 
 Only root named exports are public. Relative source imports, fixtures and private
@@ -37,11 +37,13 @@ repository's node_modules. Cleanup runs even on failure. Install scripts are
 disabled; no npm login or production secrets are used. Registry access is needed
 for pinned consumer tool versions and their transitive dependencies.
 
-The required quality CI includes this check. It is not a Next.js integration or
-a browser hydration test. Existing loan Playwright journeys cover the real Vite
-workspace consumer. Vite may warn that `use client` is ignored in its browser
+The check also builds the [volunteer consumer](../examples/volunteer/README.md)
+with production Next.js, inspects raw server HTML and tests hydration, focus,
+branch correction, offline editing and reload in Chromium/WebKit locally; Linux
+CI adds Firefox. The required quality CI installs browsers before this check.
+Existing loan Playwright journeys cover the real Vite workspace consumer. Vite may warn that `use client` is ignored in its browser
 bundle; the original package artifact preserves the directive for an RSC-aware
-consumer. Actual Next SSR/hydration verification is still required.
+consumer. The volunteer test exercises that RSC boundary using the actual tarballs.
 
 ## Versioning and publication gates
 

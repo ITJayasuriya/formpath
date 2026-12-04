@@ -115,3 +115,22 @@ describe("condition operand compatibility", () => {
     ).not.toThrow();
   });
 });
+
+it.each(["constructor", "prototype", "__proto__"])(
+  "rejects reserved answer-store field ID %s at load time",
+  (fieldId) => {
+    expect(() =>
+      parseDefinition({
+        id: "safe-flow",
+        version: 1,
+        steps: [
+          {
+            id: "safe-step",
+            title: "Step",
+            fields: [{ id: fieldId, label: "Answer", kind: "text" }],
+          },
+        ],
+      }),
+    ).toThrow();
+  },
+);

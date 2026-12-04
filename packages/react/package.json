@@ -27,6 +27,7 @@
     "@formpath-internal/core": "0.0.0"
   },
   "peerDependencies": {
-    "react": "19.3.1"
+    "react": "19.3.1",
+    "react-hook-form": "7.92.0"
   }
 }

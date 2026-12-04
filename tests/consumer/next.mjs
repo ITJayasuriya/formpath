@@ -49,6 +49,9 @@ export async function verifyNext(directory, root) {
     assert(html.includes('data-hydrated="false"'));
     assert(html.includes('name="role"'));
     assert(html.includes("Choose your role"));
+    assert(html.includes("Enable same-device drafts"));
+    assert(!html.includes("Save current answers"));
+    assert(html.includes("Saved drafts require explicit restoration"));
     const engines = process.env.CI
       ? { chromium, firefox, webkit }
       : { chromium, webkit };
@@ -141,9 +144,101 @@ export async function verifyNext(directory, root) {
         await expect(
           page.getByRole("radio", { name: "Welcome visitors" }),
         ).not.toBeChecked();
+        // Consent and restore happen after hydration, never during SSR or reload.
+        assert.equal(await page.evaluate(() => localStorage.length), 0);
+        await page.getByRole("radio", { name: "Repair items" }).check();
+        await page.getByRole("button", { name: "Continue" }).click();
+        await page
+          .getByLabel("Repair skills", { exact: true })
+          .fill("Saved synthetic skills");
+        const enable = page.getByRole("button", {
+          name: "Enable same-device drafts",
+        });
+        await enable.focus();
+        await page.keyboard.press("Enter");
+        assert.equal(await page.evaluate(() => localStorage.length), 0);
+        await page
+          .getByRole("button", { name: "Save current answers" })
+          .click();
+        await expect(
+          page.getByRole("status", { name: "Draft saving" }),
+        ).toContainText("Snapshot saved");
+        await page.reload();
+        await page.locator('[data-hydrated="true"]').waitFor();
+        await expect(
+          page.getByRole("radio", { name: "Repair items" }),
+        ).not.toBeChecked();
+        await expect(
+          page.getByRole("button", { name: "Save current answers" }),
+        ).toHaveCount(0);
+        await enable.click();
+        await page
+          .getByRole("button", {
+            name: "Replace current answers with saved draft",
+          })
+          .click();
+        await expect(
+          page.getByRole("heading", { name: "Your repair skills" }),
+        ).toBeFocused();
+        await expect(
+          page.getByLabel("Repair skills", { exact: true }),
+        ).toHaveValue("Saved synthetic skills");
+        const other = await context.newPage();
+        await other.goto(url);
+        await other.locator('[data-hydrated="true"]').waitFor();
+        await other
+          .getByRole("button", { name: "Enable same-device drafts" })
+          .click();
+        await context.setOffline(true);
+        await page.getByRole("button", { name: "Clear saved copy" }).click();
+        await expect(
+          page.getByRole("status", { name: "Draft saving" }),
+        ).toContainText("Saved copy cleared");
+        await expect(
+          page.getByLabel("Repair skills", { exact: true }),
+        ).toHaveValue("Saved synthetic skills");
+        await other
+          .getByRole("button", { name: "Save current answers" })
+          .click();
+        await expect(
+          other.getByRole("status", { name: "Draft saving" }),
+        ).toContainText("Another tab changed");
+        await other.getByRole("button", { name: "Check saved copy" }).click();
+        await expect(
+          other.getByText("No saved draft.", { exact: true }),
+        ).toBeVisible();
+        await other.close();
+        await context.setOffline(false);
+        assert.deepEqual(
+          (await new AxeBuilder({ page }).analyze()).violations,
+          [],
+        );
+        for (const [label, width, fontSize] of [
+          ["desktop", 1365, "100%"],
+          ["mobile", 360, "100%"],
+          ["mobile-large-text", 360, "200%"],
+        ]) {
+          await page.setViewportSize({ width, height: 900 });
+          await page.evaluate((size) => {
+            document.documentElement.style.fontSize = size;
+          }, fontSize);
+          assert(
+            await page.evaluate(
+              () => document.documentElement.scrollWidth <= innerWidth,
+            ),
+            `${label} drafts overflow`,
+          );
+          await page.screenshot({
+            path: join(
+              root,
+              `test-results/volunteer/${name}-${label}-drafts.png`,
+            ),
+            fullPage: true,
+          });
+        }
         assert.deepEqual(errors, [], `${name}: hydration/browser errors`);
         console.log(
-          `Packed Next ${name}: SSR, hydration, focus, branch review and reload passed`,
+          `Packed Next ${name}: SSR, hydration, focus, branch review, consent, draft reload/restore, offline clear and stale-tab conflict passed`,
         );
       } finally {
         await browser.close();

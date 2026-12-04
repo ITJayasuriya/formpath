@@ -10,7 +10,8 @@ export default function Page() {
       </header>
       <Volunteer />
       <footer>
-        Practice only. No application is sent. Answers clear on reload.
+        Practice only. No application is sent. Unsaved answers clear on reload.
+        Saved drafts require explicit restoration.
       </footer>
     </>
   );

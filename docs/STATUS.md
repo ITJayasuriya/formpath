@@ -1,7 +1,7 @@
 # Status
 
-Stage: internal memory-only loan UI alpha; package publication and full v1 remain incomplete.
-Delivery window: 25 November 2026–5 January 2027. Day 8 of 42.
+Stage: local loan/volunteer draft integration; public alpha, publication and full v1 remain incomplete.
+Delivery window: 25 November 2026–5 January 2027. Day 10 of 42.
 
 ## 25 November — delivered
 
@@ -862,3 +862,13 @@ Next: finish the volunteer packed browser journey and inspect actual screenshots
 then document the pattern and submission boundary. Submission UI, full styled/
 headless patterns, locales/RTL, secure Storybook, release and human validation
 remain unfinished; 5 January deadline unchanged.
+
+Volunteer now uses the shared pattern with its existing linen/green styling;
+footer distinguishes unsaved input from explicitly restored drafts. Packed Next
+production build/dynamic SSR, hydration and Chromium/WebKit journeys passed,
+including keyboard consent, zero pre-consent writes, explicit reload/restore
+with heading focus, offline clearing without losing current answers and stale-tab
+conflict recovery. Desktop/360px/200% text screenshots inspected: readable,
+wrapped controls, no horizontal overflow. Final footer/SSR consent assertion packed rerun passed on both engines.
+Live Chromium returned HTTP 200, footer `fa3250f`, failed-next error focus passed;
+no deployment. No local Firefox or manual screen-reader claim.

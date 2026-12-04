@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useFlow, ErrorSummary } from "@formpath-internal/react";
+import { useFlow, ErrorSummary, DraftControls } from "@formpath-internal/react";
 import { volunteer, optionLabels } from "./definition";
 
 export default function Volunteer() {
@@ -137,6 +137,7 @@ export default function Volunteer() {
           <p>This is a practice review, not a submitted application.</p>
         </>
       )}
+      <DraftControls flow={flow} definition={volunteer} namespace="volunteer" />
     </main>
   );
 }

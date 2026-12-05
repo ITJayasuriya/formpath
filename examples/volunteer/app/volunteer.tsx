@@ -1,11 +1,17 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useFlow, ErrorSummary, DraftControls } from "@formpath-internal/react";
+import {
+  useFlow,
+  useFlowHistory,
+  ErrorSummary,
+  DraftControls,
+} from "@formpath-internal/react";
 import { volunteer, optionLabels } from "./definition";
 
 export default function Volunteer() {
   const flow = useFlow(volunteer);
+  const recovered = useFlowHistory(volunteer, flow);
   const [hydrated, setHydrated] = useState(false);
   useEffect(() => setHydrated(true), []);
   const location = flow.state.location;
@@ -21,6 +27,11 @@ export default function Volunteer() {
         {step?.title ?? "Review your volunteering"}
       </h1>
       <p>Choose how you would help at a fictional community repair event.</p>
+      <p role="status" aria-label="Volunteer navigation">
+        {recovered
+          ? "That page is unavailable with your current answers. We returned you to the first available question."
+          : "Your answers stay in this visit unless you explicitly save a draft."}
+      </p>
       <ol aria-label="Your progress">
         {flow.path.steps.map((s) => (
           <li key={s.id} aria-current={s.id === step?.id ? "step" : undefined}>

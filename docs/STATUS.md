@@ -1,7 +1,7 @@
 # Status
 
-Stage: local draft integration and bounded submission transport; consumer submission UI, publication and full v1 remain incomplete.
-Delivery window: 25 November 2026–5 January 2027. Day 10 of 42.
+Stage: RHF/drafts/packed Next integration merged and deployed; consumer submission UI, package publication and full v1 remain incomplete.
+Delivery window: 25 November 2026–5 January 2027. Day 11 of 42.
 
 ## 25 November — delivered
 
@@ -1080,3 +1080,91 @@ remain necessary; no owner approval or credential blocker remains.
 Heading follow-up verification: check/build and all32local Chromium/WebKit cases
 passed12.8s after both engines reproduced the pre-fix failure. Required Linux CI
 is next. No additional package/dependency or application logic change.
+
+### 4 December final integration outcome — daily goal completed
+
+Owner approval is explicit and persists for future scheduled runs. Do not repeat
+the former publication-authorization blocker. PR20 reviewed final head1c2aaa2
+passed required LinuxCI47363999440 (108unit/check/build, packed Next three
+engines and45browser cases) and merged normally as3fca0e0. Security fixes:
+Wrangler4.171.0, cross-spawn7.1.2 and ws8.23.1; full audit zero. Existing
+maintainability findings (reserved RHF keys, shared draft controls, storage key
+isolation and fail-closed unknown/revision handling) resolved; no independent
+human review is claimed. No codex/codex-automation labels exist.
+
+PR22 reviewed final head80e9ea8 passed required LinuxCI47371970494 (108unit,
+check/build, packed Next Chromium/Firefox/WebKit and48browser cases45.1s),
+then merged normally as927ebf84b196bafe264823ac1d7c149a43be2db8. Both merges used
+exact-head guards and normal protections. Local main synchronized preserving ops
+edits; its tree is identical to reviewed80e9ea8. Final clean-main build deployed
+as650009f4 at https://isuru-formpath.pages.dev. This second deployment corrects
+an observed enlarged-heading defect, not a duplicate recovery deployment.
+
+Final hosted verification:18Chromium/WebKit cases passed12.5s, covering loan
+branch/review/local receipt, history, draft consent/save/explicit reload restore,
+stale tabs, invalid/denied storage, errors/heading/exact-field focus and axe.
+HTTP200 and full927ebf8 revision verified separately. Desktop/360px/200% text
+screenshots inspected; heading line rectangles now stay inside its focus boundary
+and page has no horizontal overflow. Emergency wrapping may split a long word
+at extreme text enlargement; no font reduction or information truncation used.
+The initial dirty-checkpoint deploy was rejected by automatic approval review;
+safe clean exact-main checkout/build resolved it without bypassing the rejection.
+Checkpoint edits were safely restored after both clean deployments.
+
+Eight actual daily implementation/checkpoint commits against retained
+target four:1a623a5,f491efb,a96a503,8d4a411,cb00b49,d5d69a2,1c2aaa2,80e9ea8.
+Extra commits record authorization and fix real security/visual findings, not a
+rerolled target. The original daily draft-controls/Next recovery goal is now
+integrated, so completed_day is appropriate; broader submission UI and v1 remain
+incomplete. Four calendar days of publication delay have now been recovered into
+main, without shifting5January deadline. No new scheduler or npm publication.
+
+New grouped dependency PR21 replaces18 and still proposes TypeScript7 and the
+known Playwright1.65.1 regression; actual package diff reviewed, not merged.
+Optional router19/Actions1/2 remain deferred. Issues4–9 remain open because their
+broader acceptance scope is incomplete. Redundant current mainCI47372728399 was
+pending at last inspection; required PR22 CI is green on identical source. No
+claim of local Firefox/manual screen readers, reviewed human translations,
+external pilot validation or full release completion.
+
+Next implementation: real loan/volunteer consent/restoring/unsent/unknown/retry/
+conflict submission UI using existing lifecycle/store/executor, then volunteer
+history, JSON draft transfer, full styled/headless patterns, locales/RTL/long-label
+fixtures, secure compatible Storybook/docs, contributor/release/publication gates
+and honest manual/external evidence. Same-date recovery should cheaply triage
+necessary pending PRs/checks and otherwise skip completed daily work. Final
+operational STATUS/RUN-STATE updates stay local for the next meaningful commit.
+
+## 5 December — volunteer browser history
+
+Daily target four, selected once. Branch `feat/volunteer-history`. Reused public
+`useFlowHistory` in the Next consumer; no duplicated route/state policy. Polite
+navigation notice explains rejected routes. New packed-production journeys cover
+review/receipt/hidden/unknown/malformed deep links, back/forward retained answers,
+obsolete repair branches, exact selected-radio review focus, transient review
+intent clearing, hidden-answer exclusion, private history state and reload.
+Existing consent/restore tests now assert URL recovery and saved destination.
+
+Working-tree check, 108 unit tests/build and 32 Chromium/WebKit regressions pass
+(16.1s). Clean isolated npm-pack ESM/types/SSR/Vite and production dynamic Next
+Chromium/WebKit journeys pass, with no hydration/browser errors. Mobile errors
+and 200% text screenshots inspected; content wraps without page overflow.
+Ponytail/Thermo-Nuclear review: one existing binding owns navigation; focused
+consumer test module avoids expanding the server harness with domain logic.
+No casts, new dependencies, public API changes or structural findings. Interface
+Design/Better Typography preserve the volunteer's repair-table layout and type
+scale; only recovery copy was added. Manual screen readers/local Firefox unrun.
+
+Previous main CI47372728399 is green. PR21 still fails; optional router19 and
+Actions1/2 deferred. Issues4–9 remain broader incomplete gates. Live static site
+HTTP200; no deployment for this dynamic Next-only change. Next: document the
+consumer routing contract, publish one PR and review exact-head required Linux
+CI before normal merge. Submission recovery UI remains next critical-path work,
+followed by JSON draft transfer, locale/RTL, styled/headless/Storybook, release
+and independent/manual evidence. No full v1 claim; 5 January deadline unchanged.
+
+Contributor recipe now documents hook composition, one-flow ownership, SSR/hash
+guarding, transient review intent and explicit draft restoration. Product-tested
+commit `d5def7b`; second unit changes documentation/checkpoint only. Desktop
+review screenshot also inspected: focus outline and repair-table hierarchy intact.
+Two coherent commits against target four; no padding to reach the target.

@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { verifyVolunteerHistory } from "./volunteer-history.mjs";
 import { spawn } from "node:child_process";
 import { once } from "node:events";
 import { mkdirSync } from "node:fs";
@@ -67,6 +68,7 @@ export async function verifyNext(directory, root) {
         page.on("console", (message) => {
           if (message.type() === "error") errors.push(message.text());
         });
+        await verifyVolunteerHistory(page, url);
         await page.goto(url);
         await page.locator('[data-hydrated="true"]').waitFor();
         await page.getByRole("button", { name: "Continue" }).click();
@@ -140,6 +142,9 @@ export async function verifyNext(directory, root) {
         );
         await context.setOffline(false);
         await page.reload();
+        await expect(page).toHaveURL(
+          `${url}/#/apply/repair-volunteer/step/role`,
+        );
         await page.locator('[data-hydrated="true"]').waitFor();
         await expect(
           page.getByRole("radio", { name: "Welcome visitors" }),
@@ -164,6 +169,9 @@ export async function verifyNext(directory, root) {
           page.getByRole("status", { name: "Draft saving" }),
         ).toContainText("Snapshot saved");
         await page.reload();
+        await expect(page).toHaveURL(
+          `${url}/#/apply/repair-volunteer/step/role`,
+        );
         await page.locator('[data-hydrated="true"]').waitFor();
         await expect(
           page.getByRole("radio", { name: "Repair items" }),
@@ -183,6 +191,9 @@ export async function verifyNext(directory, root) {
         await expect(
           page.getByLabel("Repair skills", { exact: true }),
         ).toHaveValue("Saved synthetic skills");
+        await expect(page).toHaveURL(
+          `${url}/#/apply/repair-volunteer/step/skills`,
+        );
         const other = await context.newPage();
         await other.goto(url);
         await other.locator('[data-hydrated="true"]').waitFor();

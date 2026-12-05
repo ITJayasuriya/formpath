@@ -1,44 +1,27 @@
 {
   "schema_version": 1,
-  "local_date": "2026-12-04",
-  "state": "awaiting_ci",
-  "planned_daily_goal": "Reuse consent-based draft controls in both Vite and Next consumers and verify packed SSR/reload/conflicts",
+  "local_date": "2026-12-05",
+  "state": "in_progress",
+  "planned_daily_goal": "Complete guarded browser history in the packed Next volunteer consumer with SSR and branch/review recovery coverage",
   "commit_target": 4,
-  "completed_unit_ids": [
-    "shared-draft-controls",
-    "volunteer-draft-ui-and-packed-journeys",
-    "contributor-draft-recipe-and-evidence",
-    "locked-write-ahead-submission-store",
-    "bounded-submission-execution"
-  ],
-  "actual_commit_shas": [
-    "1a623a52814a06dee76f6e6a387d7296ae3d8386",
-    "f491efb2829cb9315c597fc8d2db0e17de985358",
-    "a96a503b24d52f4b161a35bd7ffd1fe129582f13",
-    "8d4a411db918a5a8ff19ad10616d3cfe9097c8f6",
-    "cb00b492182475329f834d4e7a4d6845345f610d",
-    "d5d69a27f8ce51eb6853b3013b9b139432c601bf",
-    "1c2aaa23f6d305b7cecab0bb6c9780bbd44f3c96"
-  ],
-  "branch": "fix/mobile-heading-wrap",
-  "open_pr": "https://github.com/ITJayasuriya/formpath/pull/20",
-  "last_tested_sha": "1c2aaa23f6d305b7cecab0bb6c9780bbd44f3c96",
+  "completed_unit_ids": ["volunteer-history-and-packed-regressions"],
+  "actual_commit_shas": [],
+  "branch": "feat/volunteer-history",
+  "open_pr": null,
+  "last_tested_sha": "927ebf84b196bafe264823ac1d7c149a43be2db8",
   "actual_test_results": [
-    "check passed;108 unit/boundary tests passed;production Vite build passed",
-    "Final stable-tree30 local Chromium/WebKit passed12.4s including bounded deadline/replay,write-ahead reload/offline and cross-tab conflicts",
-    "Isolated packed public exports/types/Node timers/ESM/SSR,Vite and Next production dynamicSSR+Chromium/WebKit hydration/draft journeys passed",
-    "LiveHTTP200/footerfa3250f/errorfocus verified;no deployment/newLinuxCI/localFirefox/manualSR",
-    "Security update:full npm audit zero;Wrangler4.171.0/cross-spawn7.1.2/ws8.23.1;check108testsbuild pass;prior d5d69a2 LinuxCI47363354495 green before security update",
-    "Required LinuxCI47363999440 success at exact head1c2aaa2;all108unit,packedNext3engines and45product/browser cases pass"
+    "check/108unit/build passed",
+    "32 local Chromium/WebKit browser tests passed (16.1s)",
+    "Isolated packed ESM/types/SSR/Vite and production dynamic Next Chromium/WebKit passed, including new history journeys",
+    "Mobile errors and 200% text screenshots inspected; no clipping"
   ],
-  "next_action": "Check/build/32localChromiumWebKit pass12.8s after reproduced heading regression. Publish minimal follow-upPR;exact-head greenLinuxCI thennormalmerge/cleanbuild/deploy/hostedregression.",
-  "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
+  "next_action": "Commit reviewed volunteer history integration; document consumer history contract; push one PR and require exact-head Linux CI before merge",
+  "dirty_files": ["docs/STATUS.md", "docs/RUN-STATE.json"],
   "blocker": null,
-  "updated_at": "2026-12-04T16:04:55.049350+00:00",
-  "merge_sha": "3fca0e026c877050919c343e24c96b6a2f93990e",
+  "updated_at": "2026-12-05T11:51:52.528421+00:00",
   "deployment": {
-    "id": "267d121f",
-    "revision": "3fca0e026c877050919c343e24c96b6a2f93990e",
+    "id": "650009f4",
+    "revision": "927ebf84b196bafe264823ac1d7c149a43be2db8",
     "url": "https://isuru-formpath.pages.dev"
   }
 }

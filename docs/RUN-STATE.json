@@ -4,21 +4,24 @@
   "state": "in_progress",
   "planned_daily_goal": "Complete guarded browser history in the packed Next volunteer consumer with SSR and branch/review recovery coverage",
   "commit_target": 4,
-  "completed_unit_ids": ["volunteer-history-and-packed-regressions"],
-  "actual_commit_shas": [],
+  "completed_unit_ids": [
+    "volunteer-history-and-packed-regressions",
+    "volunteer-history-contributor-recipe"
+  ],
+  "actual_commit_shas": ["d5def7b"],
   "branch": "feat/volunteer-history",
   "open_pr": null,
-  "last_tested_sha": "927ebf84b196bafe264823ac1d7c149a43be2db8",
+  "last_tested_sha": "d5def7b",
   "actual_test_results": [
     "check/108unit/build passed",
     "32 local Chromium/WebKit browser tests passed (16.1s)",
     "Isolated packed ESM/types/SSR/Vite and production dynamic Next Chromium/WebKit passed, including new history journeys",
     "Mobile errors and 200% text screenshots inspected; no clipping"
   ],
-  "next_action": "Commit reviewed volunteer history integration; document consumer history contract; push one PR and require exact-head Linux CI before merge",
+  "next_action": "Push reviewed branch and open one PR; await required Linux CI at final head before merging",
   "dirty_files": ["docs/STATUS.md", "docs/RUN-STATE.json"],
   "blocker": null,
-  "updated_at": "2026-12-05T11:51:52.528421+00:00",
+  "updated_at": "2026-12-05T11:52:12.691776+00:00",
   "deployment": {
     "id": "650009f4",
     "revision": "927ebf84b196bafe264823ac1d7c149a43be2db8",

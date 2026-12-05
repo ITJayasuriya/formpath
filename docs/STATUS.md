@@ -1162,3 +1162,9 @@ consumer routing contract, publish one PR and review exact-head required Linux
 CI before normal merge. Submission recovery UI remains next critical-path work,
 followed by JSON draft transfer, locale/RTL, styled/headless/Storybook, release
 and independent/manual evidence. No full v1 claim; 5 January deadline unchanged.
+
+Contributor recipe now documents hook composition, one-flow ownership, SSR/hash
+guarding, transient review intent and explicit draft restoration. Product-tested
+commit `d5def7b`; second unit changes documentation/checkpoint only. Desktop
+review screenshot also inspected: focus outline and repair-table hierarchy intact.
+Two coherent commits against target four; no padding to reach the target.
